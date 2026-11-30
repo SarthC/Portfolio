@@ -497,6 +497,124 @@ const projects: ProjectItem[] = [
     featured: true,
   },
   {
+    id: 'vakya',
+    title: 'Vakya — MandiLens',
+    tagline: 'Voice-First Multilingual FPO Market Intelligence & Collective Selling Platform',
+    category: 'Voice AI',
+    role: 'Full-Stack & ML Developer',
+    timeline: '2026',
+    featured: true,
+    techStack: [
+      'React 19', 'TypeScript', 'Vite 6', 'Tailwind CSS',
+      'Web Speech API', 'Google Gemini (gemini-2.5-flash)',
+      'Node.js 20', 'Express 4', 'MongoDB',
+      'Python 3', 'Scikit-Learn (RandomForestRegressor)',
+      'pdfkit', 'Gmail API (OAuth2)',
+      'Agmarknet APMC API', 'Netlify', 'Render (Docker)',
+    ],
+    impactMetrics: [
+      'Multilingual voice ordering in English, Hindi & Marathi via Web Speech API with agricultural unit conversion',
+      'Live APMC Mandi price intelligence with 5-min caching and 3-tier fallback resilience',
+      'Net income transparency: FPO Direct Selling vs APMC comparison after transport & hamali deductions',
+      'Instant UPI settlement via QR + Gmail polling for auto-payment verification & automated PDF receipts',
+    ],
+    description:
+      'A voice-first multilingual platform for FPO (Farmer Producer Organization) operators to manage collective produce selling, query live APMC mandi prices, verify UPI payments via Gmail, and auto-generate PDF receipts in English, Hindi, and Marathi.',
+    detailedOverview:
+      'Vakya — MandiLens eliminates English-only, form-heavy agricultural commerce workflows by enabling rural FPO operators to place orders and query market prices entirely through voice commands in Marathi, Hindi, or English. The backend combines Google Gemini Flash NLU with deterministic Devanagari/Roman fallback parsing, live Agmarknet APMC price feeds, Python RandomForestRegressor demand forecasting, and a fully automated payment-to-receipt pipeline via UPI QR codes, Gmail credit polling, pdfkit PDF generation, and Gmail API delivery.',
+    problemVsSolution: {
+      problem:
+        'Rural FPO operators and agricultural middlemen lack affordable, language-accessible tools for real-time mandi price discovery, collective lot management, and transparent net income estimation after logistics costs — forcing reliance on exploitative intermediaries.',
+      solution:
+        'Vakya provides voice-first multilingual access to live APMC rates, ML demand forecasting, net realization comparison (FPO Direct vs APMC after transport/hamali), instant UPI QR settlement with automated PDF receipts, and an offline-resilient MongoDB-to-JSON fallback architecture.',
+    },
+    keyFeatures: [
+      {
+        title: 'Multilingual Voice & Text Order Desk (EN / HI / MR)',
+        description:
+          'Hands-free ordering and market queries in English, Hindi, and Marathi via the Browser Web Speech API, with agricultural unit conversion (quintal = 100 kg, bori = 50 kg, crate = 20 kg) and Marathi STT resilience mapping regional phonetics to standard identifiers.',
+      },
+      {
+        title: 'Live APMC Mandi Price Intelligence',
+        description:
+          'Fetches live Maharashtra APMC rates (Onion, Wheat, Tomato, Mango, Soybean) with 5-minute caching and a 3-tier fallback: Agmarknet → keyless mandi-api.onrender.com → built-in reference prices.',
+      },
+      {
+        title: 'Net Realization Estimator',
+        description:
+          'Compares FPO Direct Collective Selling vs Best APMC rates after deducting transport and hamali (loading/unloading) costs per quintal — giving farmers true income transparency.',
+      },
+      {
+        title: 'Collective Lot Inventory & Stock Guard',
+        description:
+          'Validates produce quantities against available FPO lots, flags low-stock items, and auto-suggests configured substitutes (e.g., Ratnagiri Alphonso → Junagadh Kesar Mango).',
+      },
+      {
+        title: 'ML Demand Forecasting',
+        description:
+          'Python RandomForestRegressor predicts daily and time-slot produce demand, days until stockout, and recommended reorder quantities across 7-day rolling windows.',
+      },
+      {
+        title: 'Instant UPI Settlement & Automated PDF Receipts',
+        description:
+          'Generates Slice UPI QR codes, polls Gmail every 3 seconds for credit alerts to extract UTR and mark orders PAID, generates A4 PDF receipts via pdfkit, emails them via Gmail API, and builds WhatsApp receipt links.',
+      },
+    ],
+    engineeringChallenges: [
+      {
+        title: 'Multilingual STT Resilience & Agricultural NLU',
+        description:
+          'Standard Marathi STT outputs inconsistent phonetic transliterations; built a deterministic Devanagari/Roman fallback parser alongside Gemini Flash to normalize regional agricultural vocabulary and unit aliases before intent extraction.',
+      },
+      {
+        title: '3-Tier APMC Data Resilience & Caching',
+        description:
+          'Government Agmarknet APIs are intermittently unavailable; engineered a waterfall fallback chain (Agmarknet → secondary mandi API → static reference) with 5-minute in-memory caching to guarantee price availability.',
+      },
+      {
+        title: 'Real-Time UPI Payment Verification via Gmail Polling',
+        description:
+          'No webhook exists for UPI credit events; implemented OAuth2 Gmail API polling at 3-second intervals parsing Slice credit SMS-to-email alerts to extract 12-digit UTRs and auto-reconcile orders without manual confirmation.',
+      },
+    ],
+    techStackLayers: [
+      {
+        layer: 'Frontend & Voice Interface',
+        technologies: ['React 19', 'TypeScript', 'Vite 6', 'Tailwind CSS', 'lucide-react', 'qrcode.react', 'Web Speech API (en-IN, hi-IN, mr-IN)'],
+      },
+      {
+        layer: 'AI & Natural Language Understanding',
+        technologies: ['Google Gemini gemini-2.5-flash (@google/genai)', 'Deterministic Devanagari/Roman Fallback Parser'],
+      },
+      {
+        layer: 'Backend & API',
+        technologies: ['Node.js 20', 'Express 4', 'TypeScript (tsx)', 'Mongoose', 'RESTful API'],
+      },
+      {
+        layer: 'Machine Learning & Analytics',
+        technologies: ['Python 3', 'scikit-learn (RandomForestRegressor)', 'pandas', 'numpy', '7-day Demand Forecasting'],
+      },
+      {
+        layer: 'Market Data & Integration',
+        technologies: ['Agmarknet APMC API (data.gov.in)', 'mandi-api.onrender.com', '5-min Cache + 3-tier Fallback'],
+      },
+      {
+        layer: 'Payments, PDF & Communication',
+        technologies: ['UPI QR Codes (Slice)', 'Gmail API (OAuth2)', 'pdfkit (A4 PDF)', 'WhatsApp Receipt Links'],
+      },
+      {
+        layer: 'Database & Resilience',
+        technologies: ['MongoDB (Atlas)', 'Mongoose', 'Local JSON Fallback Store'],
+      },
+      {
+        layer: 'Deployment',
+        technologies: ['Netlify (Frontend + /api/* proxy)', 'Render (Dockerized Node.js + Python 3)'],
+      },
+    ],
+    githubUrl: 'https://github.com/SarthC/vakya',
+    liveUrl: 'https://vakya1.netlify.app',
+  },
+  {
     id: 'pofix',
     title: 'POFIX',
     tagline: 'AI-Powered Civic Road Safety, Edge Pothole Verification & Real-Time Driver Navigation Alerts',
