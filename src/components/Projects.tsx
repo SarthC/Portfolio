@@ -514,14 +514,14 @@ const projects: ProjectItem[] = [
     ],
     impactMetrics: [
       'Multilingual voice ordering in English, Hindi & Marathi via Web Speech API with agricultural unit conversion',
-      'Live APMC Mandi price intelligence with 5-min caching and 3-tier fallback resilience',
+      'Live APMC Mandi price intelligence with 5-min caching and 3 tier fallback resilience',
       'Net income transparency: FPO Direct Selling vs APMC comparison after transport & hamali deductions',
       'Instant UPI settlement via QR + Gmail polling for auto-payment verification & automated PDF receipts',
     ],
     description:
       'A voice-first multilingual platform for FPO (Farmer Producer Organization) operators to manage collective produce selling, query live APMC mandi prices, verify UPI payments via Gmail, and auto-generate PDF receipts in English, Hindi, and Marathi.',
     detailedOverview:
-      'Vakya — MandiLens eliminates English-only, form-heavy agricultural commerce workflows by enabling rural FPO operators to place orders and query market prices entirely through voice commands in Marathi, Hindi, or English. The backend combines Google Gemini Flash NLU with deterministic Devanagari/Roman fallback parsing, live Agmarknet APMC price feeds, Python RandomForestRegressor demand forecasting, and a fully automated payment-to-receipt pipeline via UPI QR codes, Gmail credit polling, pdfkit PDF generation, and Gmail API delivery.',
+      'Vakya eliminates English-only, form-heavy agricultural commerce workflows by enabling rural FPO operators to place orders and query market prices entirely through voice commands in Marathi, Hindi, or English. The backend combines Google Gemini Flash NLU with deterministic Devanagari/Roman fallback parsing, live Agmarknet APMC price feeds, Python RandomForestRegressor demand forecasting, and a fully automated payment to receipt pipeline via UPI QR codes, Gmail credit polling, pdfkit PDF generation, and Gmail API delivery.',
     problemVsSolution: {
       problem:
         'Rural FPO operators and agricultural middlemen lack affordable, language-accessible tools for real-time mandi price discovery, collective lot management, and transparent net income estimation after logistics costs — forcing reliance on exploitative intermediaries.',
@@ -1265,7 +1265,7 @@ const CaseStudyModal: React.FC<{
               <div className="border border-emerald-500/40 bg-emerald-500/5 dark:bg-emerald-950/20 p-5">
                 <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-bold uppercase tracking-wider text-xs mb-3">
                   <CheckCircle2 size={16} />
-                  The GroundZero Solution
+                  The Solution
                 </div>
                 <p className="text-xs sm:text-sm text-[#040101]/85 dark:text-neutral-300 leading-relaxed">
                   {project.problemVsSolution.solution}
@@ -1361,7 +1361,7 @@ const CaseStudyModal: React.FC<{
           {/* Footer Close Button */}
           <div className="pt-6 border-t border-[#BA2F2F]/20 dark:border-neutral-800 flex items-center justify-between">
             <span className="text-xs font-mono text-[#040101]/60 dark:text-neutral-500">
-              GroundZero &bull; Environmental Intelligence Dashboard
+              {project.title} &bull; {project.tagline}
             </span>
             <button
               onClick={onClose}
