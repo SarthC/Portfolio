@@ -20,15 +20,19 @@ export interface ExperienceItem {
   role: string;
   organization: string;
   period: string;
+  location?: string;
   badge?: string;
+  detailedOverview: string;
   deliverables: string[];
-  metricsPlaceholder?: {
-    label: string;
-    description: string;
-  };
+  skills: string[];
+  outcomes?: string[];
   certificateProof?: {
     title: string;
+    issuer: string;
     issueDate: string;
+    credentialType?: string;
+    credentialId?: string;
+    imageUrl?: string;
   };
 }
 
@@ -125,62 +129,116 @@ export const skillCategories: SkillCategory[] = [
 export const experiences: ExperienceItem[] = [
   {
     id: 'cisco',
-    role: 'Virtual Intern',
-    organization: 'Cisco',
-    period: 'Jun 2026 – Aug 2026',
+    role: 'Virtual Intern — AI, Networking & Cybersecurity Track',
+    organization: 'Cisco-AICTE Virtual Internship Program',
+    period: 'June 2026 – August 2026',
+    location: 'Remote (Cisco Networking Academy)',
     badge: 'Virtual Internship',
+    detailedOverview:
+      'Completed the Cisco-AICTE Virtual Internship Program (Cisco Networking Academy) across AI, Networking & Cybersecurity. Engineered NetSage AI—an end-to-end AI-assisted network troubleshooting platform for Cisco Packet Tracer lab networks featuring a Human-in-the-Loop (HITL) review workflow, a deterministic Python IOS rule engine, and a React + Vite analytics dashboard.',
     deliverables: [
-      'Engineered and deployed NetSage AI on Vercel.',
-      'Designed an AI-assisted network troubleshooting tool specifically for Cisco Packet Tracer to streamline and automate network diagnostics.',
+      'Capstone Project (NetSage AI): Built an end-to-end AI-assisted network troubleshooting platform for Cisco Packet Tracer lab networks using a Human-in-the-Loop (HITL) review workflow (Accept, Edit, or Reject AI diagnoses before execution), deployed on Vercel.',
+      'Deterministic Rule Engine: Engineered a Python parser (rule_checker.py) validating Cisco IOS show command outputs across 8 deterministic rules (interface status, duplicate IPs, gateway consistency, VLAN/trunk mismatches, missing routes, DHCP helper/pool exhaustion, ACL traps, and NAT/PAT) to prevent LLM hallucinations.',
+      'AI & Heuristic Diagnostics: Implemented a structured JSON diagnostic engine (ai_diagnoser.py) outputting root cause, OSI layer, evidence, next command, and fix steps, complete with pre-computed mock caching and a keyword-based heuristic fallback.',
+      'Full-Stack Dashboard & Dataset: Created a 6-endpoint Python HTTP backend (server.py) and a React + Vite analytics dashboard (Chart.js visualizations, Swiss Modernism 2.0 grid UI) backed by 32 documented lab troubleshooting cases and a Responsible AI Log tracking 5 AI failure/correction cases (unsafe ACL rules, destructive VLAN commands, and OSI layer misclassifications).',
+      'Certifications & Industry Exposure: Earned Cisco Networking Academy credentials in Introduction to Modern AI, Data Analytics Essentials, Apply AI: Analyze Customer Reviews, Networking Basics, Operating Systems Basics, and Getting Started with Cisco Packet Tracer, and attended the Cisco AICTE VIP 2026 industry session.',
     ],
-    metricsPlaceholder: {
-      label: 'Efficiency Improvement',
-      description: 'Placeholder: Input specific percentage increase in diagnostics efficiency/speed',
+    skills: ['Python', 'React', 'Vite', 'Chart.js', 'Cisco Packet Tracer', 'Cisco IOS', 'REST APIs'],
+    outcomes: [
+      'Built and deployed NetSage AI on Vercel with HITL safety review and 8 deterministic IOS validation rules.',
+      'Documented 32 lab troubleshooting cases and 5 Responsible AI failure/correction logs.',
+    ],
+    certificateProof: {
+      title: 'Cisco-AICTE Virtual Internship Program 2026 Certificate',
+      issuer: 'Cisco Networking Academy & AICTE',
+      issueDate: 'August 2026',
+      credentialType: 'Virtual Internship Completion',
+      credentialId: 'STU68629484f31db1751291012',
+      imageUrl: '/assets/certificates/cisco-certificate.png',
+    },
+  },
+  {
+    id: 'pegasystems',
+    role: 'Enterprise Low-Code & AI Automation Intern',
+    organization: 'Pegasystems (Pega × SmartBridge × AICTE)',
+    period: 'Aug 2026 – Sept 2026 (5 Weeks · 60 Hours)',
+    location: 'Remote (National Program)',
+    badge: 'National Internship',
+    detailedOverview:
+      'Completed a rigorous 60-hour, 5-week National Internship Program sponsored by Pegasystems Worldwide India Private Limited in collaboration with SmartBridge and NEAT Cell-AICTE (4th August 2026 to 3rd September 2026). Focused on enterprise low-code application design, generative AI, and agentic workflow engineering.',
+    deliverables: [
+      'Intensive Enterprise Training: Completed a 60-hour, 5-week virtual internship program sponsored by Pegasystems in collaboration with SmartBridge and AICTE, covering 7 instructor-led modules, 7 hands-on workshops, and 5 leadership masterclasses.',
+      'Agentic AI & Blueprints: Designed and built 2 live AI agents and multiple Pega Blueprints using generative AI and agentic engineering principles to accelerate enterprise application design.',
+      'Workflow & Data Architecture: Applied low-code case management, workflow automation, data foundation modeling, and role-family architecture to enterprise automation scenarios.',
+      'Capstone Delivery: Built and submitted an end-to-end Capstone Project combining Pega low-code automation with AI capabilities, earning official certification via Skill Wallet.',
+    ],
+    skills: ['Pega Platform', 'Pega Blueprint', 'Generative AI', 'Agentic Workflows', 'Low-Code Case Management'],
+    outcomes: [
+      'Built 2 live AI agents, multiple Pega Blueprints, and an end-to-end Capstone Project.',
+      'Earned official Skill Wallet certification (ID: PEGA-SW-NIP-2026-943).',
+    ],
+    certificateProof: {
+      title: 'Certificate of Completion — National Internship Program',
+      issuer: 'Pegasystems × SmartBridge × AICTE',
+      issueDate: '23rd September 2026',
+      credentialType: '60-Hour National Internship',
+      credentialId: 'PEGA-SW-NIP-2026-943',
+      imageUrl: '/assets/certificates/pegasystems-certificate.png',
     },
   },
   {
     id: 'yuvaintern',
     role: 'Virtual Data Science with Python Apprentice',
     organization: 'YuvaIntern & NSDC',
-    period: 'Completed Aug 2026',
+    period: 'July 2026 – August 2026',
+    location: 'Remote',
     badge: 'Apprenticeship',
+    detailedOverview:
+      'Completed a structured 4-week virtual apprenticeship with YuvaIntern & NSDC focused on end-to-end Python data science workflows—from exploratory data analysis and statistical hypothesis testing to machine learning model blueprints and executive stakeholder reporting.',
     deliverables: [
-      'Successfully completed an intensive apprenticeship focused on practical data science applications using Python.',
-      'Demonstrated consistent dedication and successfully executed data science workflows.',
+      'Week 1 — EDA & Visualization Strategy: Evaluated multiple publicly available datasets for relevance and data quality; architected a full Python data-acquisition, cleaning, transformation, and EDA workflow with project timelines, analytical questions, and visualization wireframes/flowcharts.',
+      'Week 2 — Statistical Analysis & Hypothesis Testing Framework: Formulated testable null and alternative hypotheses around real-world data scenarios; designed data-integrity checks and Python statistical validation pipelines (e.g., t-tests, chi-square tests) alongside quality-control and troubleshooting strategies.',
+      'Week 3 — ML Model Development & Evaluation Plan: Designed an end-to-end machine learning blueprint covering missing-value imputation, normalization, and feature extraction/selection; conducted comparative algorithm analysis (strengths, trade-offs, and selection rationale) and defined cross-validation, confusion matrix, accuracy, and ROC-AUC evaluation plans.',
+      'Week 4 — Executive Data Science Report & Recommendations: Consolidated EDA, statistical validation, and ML modeling into a stakeholder-ready report featuring an executive summary, embedded visualizations, non-technical strategic recommendations, and documented limitations/future improvements.',
+    ],
+    skills: ['Python', 'Pandas', 'NumPy', 'Matplotlib', 'Seaborn', 'Scikit-Learn', 'Hypothesis Testing', 'EDA'],
+    outcomes: [
+      'Delivered a complete 4-week data science pipeline from raw dataset acquisition to executive recommendations.',
+      'Awarded Official Certificate of Experience by YuvaIntern & NSDC on August 03, 2026.',
     ],
     certificateProof: {
       title: 'Official Certificate of Experience',
+      issuer: 'YuvaIntern & NSDC',
       issueDate: 'August 03, 2026',
-    },
-  },
-  {
-    id: 'pegasystems',
-    role: 'National Intern',
-    organization: 'Pegasystems',
-    period: 'Sept 2026',
-    badge: 'National Internship',
-    deliverables: [
-      'Completed the rigorous 60-hour, 5-week Pega National Internship Program.',
-      'Focused heavily on low-code workflow automation and enterprise software architecture.',
-    ],
-    metricsPlaceholder: {
-      label: 'Workflow Automation',
-      description: 'Placeholder: Input specific metrics on workflow automation improvements',
+      credentialType: 'Apprenticeship Certificate',
+      imageUrl: '/assets/certificates/yuvaintern-certificate.png',
     },
   },
   {
     id: 'inamigos',
-    role: 'Technical Intern',
-    organization: 'Inamigos Foundation',
-    period: 'May 2026 – Aug 2026',
+    role: 'Web Development Intern (Remote)',
+    organization: 'InAmigos Foundation',
+    period: 'May 2, 2026 – May 16, 2026',
+    location: 'Remote',
     badge: 'Technical Internship',
+    detailedOverview:
+      'Served as a remote Web Development Intern at InAmigos Foundation, auditing the NGO’s existing web platform, resolving UI/UX issues through manual QA testing, prototyping modernized donation and volunteer experiences in Figma/FigJam, and implementing the responsive InAmigos-Web site.',
     deliverables: [
-      'Conducted rigorous QA testing to systematically identify and resolve critical UI/UX bugs.',
-      'Built, customized, and deployed a new website architecture to strengthen the foundation\'s digital footprint and user accessibility.',
+      'Website Audit & QA Testing: Audited the NGO’s existing website and ran manual QA checks to identify and resolve UI/UX bugs across core navigation and donation flows.',
+      'UI/UX Prototyping in Figma/FigJam: Designed modernized page prototypes featuring high-visibility hero CTAs, dynamic impact counters (5,000+ beneficiaries, 15 active causes, 200+ volunteers), gamified campaign cards with live funding progress bars (Project Jeev and Project Sewa), and frictionless inline volunteer sign-up forms.',
+      'Modernized NGO Web Implementation: Built a responsive organizational website (InAmigos-Web on GitHub) focused on transparent volunteer storytelling and higher donor engagement.',
     ],
-    metricsPlaceholder: {
-      label: 'Bug Reduction / Traffic',
-      description: 'Placeholder: Input specific numbers on bug reduction or website traffic increase',
+    skills: ['HTML', 'CSS', 'JavaScript', 'React', 'Figma / FigJam', 'UI/UX Auditing', 'QA Testing'],
+    outcomes: [
+      'Redesigned donation & volunteer sign-up flows with live campaign progress bars and impact counters.',
+      'Implemented and shipped the modernized responsive NGO site (InAmigos-Web).',
+    ],
+    certificateProof: {
+      title: 'Certificate of Internship',
+      issuer: 'InAmigos Foundation',
+      issueDate: 'June 08, 2026',
+      credentialType: 'Web Developer Internship',
+      imageUrl: '/assets/certificates/inamigos-certificate.png',
     },
   },
 ];
