@@ -49,6 +49,7 @@ export interface HackathonEvent {
   mediaSlots: {
     type: string;
     caption: string;
+    imageUrl?: string;
   }[];
 }
 
@@ -414,32 +415,92 @@ export const projects: ProjectItem[] = [
 
 export const hackathons: HackathonEvent[] = [
   {
+    id: 'pune-hacks-2026',
+    name: 'Pune Hacks 2026 (Nerds Room × PW IOI)',
+    date: '29 Nov 2026',
+    achievement: 'Selected Finalist — Offline Round',
+    badgeColor: 'emerald',
+    location: 'PW Vidyapeeth / PW IOI Campus, Hadapsar, Pune',
+    description:
+      'Cleared the online screening round to earn selection for the offline AI hackathon & buildathon organized by Nerds Room in collaboration with PW Institute of Innovation (PW IOI) at PW Vidyapeeth, Hadapsar. Built Vakya — MandiLens under the Agriculture Market theme, delivering a voice-first multilingual (EN / HI / MR) FPO market intelligence and collective selling platform.',
+    projectShowcased: 'Vakya — MandiLens (Agriculture Market Theme)',
+    mediaSlots: [
+      {
+        type: 'stage',
+        caption: 'Pune Hacks event schedule & stage screen',
+        imageUrl: '/assets/events/pune-hacks-stage.jpg',
+      },
+      {
+        type: 'floor',
+        caption: 'Offline hacking session at PW Vidyapeeth',
+        imageUrl: '/assets/events/pune-hacks-floor.jpg',
+      },
+      {
+        type: 'venue',
+        caption: 'PW IOI Campus, Hadapsar venue',
+        imageUrl: '/assets/events/pune-hacks-lounge.jpg',
+      },
+    ],
+  },
+  {
     id: 'hackstorm-2026',
-    name: 'HackStorm 2026',
-    date: 'Oct 2026',
-    achievement: 'Winner — Open Source Track',
+    name: 'HackStorm 2026 (C³ × Hacktoberfest)',
+    date: '13 Oct 2026',
+    achievement: '1st Place Winner — Open Source Theme',
     badgeColor: 'amber',
-    location: 'On-site',
-    description: 'Led Team Two Variables to build DukaanVoice and win the Open Source Track.',
-    projectShowcased: 'DukaanVoice',
+    location: 'MIT ADT University, Pune',
+    description:
+      'Competed with Team Two Variables in an intensive 3-hour sprint hackathon organized by the Cloud Computing Club (C³) and Hacktoberfest at MIT ADT University, Pune. Built DukaanAI under the Open Source theme and won First Place (Best Open-Source AI Project).',
+    projectShowcased: 'DukaanAI',
     teamName: 'Team Two Variables',
     mediaSlots: [
-      { type: 'team', caption: 'Team with award trophy' },
-      { type: 'stage', caption: 'Presentation stage photos' },
-      { type: 'certificate', caption: 'Winning certificate' },
+      {
+        type: 'award',
+        caption: 'Receiving 1st Place award on stage',
+        imageUrl: '/assets/events/hackstorm-2026-award.jpg',
+      },
+      {
+        type: 'demo',
+        caption: 'Live judging demo of DukaanAI',
+        imageUrl: '/assets/events/hackstorm-2026-demo.jpg',
+      },
+      {
+        type: 'team',
+        caption: 'Team Two Variables at HackStorm 2026',
+        imageUrl: '/assets/events/hackstorm-2026-wall.jpg',
+      },
+      {
+        type: 'group',
+        caption: 'Winners with faculty & C³ organizers',
+        imageUrl: '/assets/events/hackstorm-2026-group.jpg',
+      },
+      {
+        type: 'swag',
+        caption: 'Hacktoberfest ’26 & Arduino UNO Q prize kit',
+        imageUrl: '/assets/events/hackstorm-2026-swag.jpg',
+      },
+      {
+        type: 'certificate',
+        caption: 'First Place Winner certificate',
+        imageUrl: '/assets/events/hackstorm-2026-certificate.jpg',
+      },
     ],
   },
   {
     id: 'flipkart-grid',
-    name: 'Flipkart GRiD 8.0',
-    date: 'July 2026',
-    achievement: 'Solo Semi-Finalist',
+    name: 'Flipkart GRiD 8.0 — Prompt the Future',
+    date: 'Sept 2026',
+    achievement: 'National Semi-Finalist (Solo)',
     badgeColor: 'purple',
     location: 'Online',
-    description: 'Advanced as a Solo Semi-Finalist in one of India\'s premier engineering competitions.',
+    description:
+      'Advanced solo to the National Semi-Finals of Flipkart’s flagship pan-India engineering challenge after clearing 3 sequential elimination rounds: Round 1 (Profile & Resume Screening), Round 2 (90-minute Proctored Online Coding Assessment), and Round 3 (Case Study Code / Technical Submission) among nationwide engineering applicants.',
     mediaSlots: [
-      { type: 'certificate', caption: 'Semi-finalist dashboard screenshot' },
-      { type: 'certificate', caption: 'Qualification certificate' },
+      {
+        type: 'certificate',
+        caption: 'National Semi-Finalist Certificate (25 Sept 2026)',
+        imageUrl: '/assets/events/flipkart-grid-8-certificate.png',
+      },
     ],
   },
   {

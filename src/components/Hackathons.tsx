@@ -4,6 +4,7 @@ import {
   MapPin,
   ImagePlus,
   Trophy,
+  ZoomIn,
 } from 'lucide-react';
 import { hackathons } from '../data/portfolioData';
 import ImageModal from './ui/ImageModal';
@@ -12,6 +13,7 @@ const Hackathons: React.FC = () => {
   const [selectedSlot, setSelectedSlot] = useState<{
     hackathonName: string;
     caption: string;
+    imageUrl?: string;
   } | null>(null);
 
   return (
@@ -92,26 +94,54 @@ const Hackathons: React.FC = () => {
                   DOCUMENTATION &amp; PROOF GALLERY
                 </span>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                  {hack.mediaSlots.map((slot, sIdx) => (
-                    <div
-                      key={sIdx}
-                      onClick={() =>
-                        setSelectedSlot({
-                          hackathonName: hack.name,
-                          caption: slot.caption,
-                        })
-                      }
-                      className="border border-dashed border-[#BA2F2F]/40 dark:border-neutral-700 p-3 flex flex-col items-center justify-center text-center cursor-pointer hover:border-[#BA2F2F] dark:hover:border-neutral-400 bg-[#BA2F2F]/5 dark:bg-neutral-950/50 transition-all min-h-[95px] group"
-                    >
-                      <ImagePlus size={18} className="text-[#BA2F2F] dark:text-zinc-400 group-hover:scale-110 transition-transform mb-1.5" />
-                      <span className="text-[10px] uppercase tracking-[0.1em] text-[#040101]/80 dark:text-neutral-400 font-medium">
-                        {slot.caption}
-                      </span>
-                      <span className="text-[9px] uppercase tracking-[0.14em] font-bold text-[#BA2F2F] dark:text-white mt-1 underline underline-offset-2">
-                        Upload Proof
-                      </span>
-                    </div>
-                  ))}
+                  {hack.mediaSlots.map((slot, sIdx) =>
+                    slot.imageUrl ? (
+                      <div
+                        key={sIdx}
+                        onClick={() =>
+                          setSelectedSlot({
+                            hackathonName: hack.name,
+                            caption: slot.caption,
+                            imageUrl: slot.imageUrl,
+                          })
+                        }
+                        className="relative border border-[#BA2F2F]/40 dark:border-neutral-700 overflow-hidden cursor-pointer hover:border-[#BA2F2F] dark:hover:border-neutral-400 bg-black min-h-[110px] h-28 group"
+                      >
+                        <img
+                          src={slot.imageUrl}
+                          alt={slot.caption}
+                          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-2">
+                          <span className="text-[9px] uppercase tracking-[0.08em] text-white font-semibold leading-tight line-clamp-2">
+                            {slot.caption}
+                          </span>
+                        </div>
+                        <span className="absolute top-2 right-2 w-6 h-6 bg-black/70 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity border border-white/20">
+                          <ZoomIn size={12} />
+                        </span>
+                      </div>
+                    ) : (
+                      <div
+                        key={sIdx}
+                        onClick={() =>
+                          setSelectedSlot({
+                            hackathonName: hack.name,
+                            caption: slot.caption,
+                          })
+                        }
+                        className="border border-dashed border-[#BA2F2F]/40 dark:border-neutral-700 p-3 flex flex-col items-center justify-center text-center cursor-pointer hover:border-[#BA2F2F] dark:hover:border-neutral-400 bg-[#BA2F2F]/5 dark:bg-neutral-950/50 transition-all min-h-[95px] group"
+                      >
+                        <ImagePlus size={18} className="text-[#BA2F2F] dark:text-zinc-400 group-hover:scale-110 transition-transform mb-1.5" />
+                        <span className="text-[10px] uppercase tracking-[0.1em] text-[#040101]/80 dark:text-neutral-400 font-medium">
+                          {slot.caption}
+                        </span>
+                        <span className="text-[9px] uppercase tracking-[0.14em] font-bold text-[#BA2F2F] dark:text-white mt-1 underline underline-offset-2">
+                          Upload Proof
+                        </span>
+                      </div>
+                    )
+                  )}
                 </div>
               </div>
             </div>
@@ -119,33 +149,45 @@ const Hackathons: React.FC = () => {
         </div>
       </div>
 
-      {/* Upload Lightbox Modal */}
+      {/* Event Photo / Upload Lightbox Modal */}
       <ImageModal
         isOpen={selectedSlot !== null}
         onClose={() => setSelectedSlot(null)}
         title={selectedSlot ? `${selectedSlot.hackathonName} — ${selectedSlot.caption}` : undefined}
       >
-        {selectedSlot && (
-          <div className="flex flex-col items-center justify-center py-10 gap-4">
-            <ImagePlus className="w-12 h-12 text-[#BA2F2F] dark:text-neutral-600" />
-            <div className="text-center">
-              <p className="text-sm uppercase tracking-[0.16em] font-semibold text-[#040101] dark:text-white mb-1">
-                Upload Verification Asset
-              </p>
-              <p className="text-xs text-[#040101]/70 dark:text-neutral-400 max-w-sm">
-                Attach proof photo, stage snap, travel ticket, or certificate for <span className="font-semibold text-[#BA2F2F]">{selectedSlot.caption}</span>.
+        {selectedSlot &&
+          (selectedSlot.imageUrl ? (
+            <div className="flex flex-col items-center gap-3">
+              <img
+                src={selectedSlot.imageUrl}
+                alt={selectedSlot.caption}
+                className="w-full max-h-[70vh] object-contain border border-[#BA2F2F]/25 dark:border-neutral-800 bg-black"
+              />
+              <p className="text-xs uppercase tracking-[0.14em] text-[#040101]/75 dark:text-neutral-400 font-semibold text-center">
+                {selectedSlot.caption}
               </p>
             </div>
-            <div className="border border-dashed border-[#BA2F2F]/60 dark:border-neutral-700 w-full max-w-md h-40 flex items-center justify-center bg-[#BA2F2F]/5 dark:bg-neutral-950 cursor-pointer hover:border-[#BA2F2F] dark:hover:border-neutral-400 transition-colors">
-              <span className="text-xs uppercase tracking-[0.14em] text-[#BA2F2F] dark:text-zinc-500 font-semibold">
-                Click to browse or drop file
-              </span>
+          ) : (
+            <div className="flex flex-col items-center justify-center py-10 gap-4">
+              <ImagePlus className="w-12 h-12 text-[#BA2F2F] dark:text-neutral-600" />
+              <div className="text-center">
+                <p className="text-sm uppercase tracking-[0.16em] font-semibold text-[#040101] dark:text-white mb-1">
+                  Upload Verification Asset
+                </p>
+                <p className="text-xs text-[#040101]/70 dark:text-neutral-400 max-w-sm">
+                  Attach proof photo, stage snap, travel ticket, or certificate for <span className="font-semibold text-[#BA2F2F]">{selectedSlot.caption}</span>.
+                </p>
+              </div>
+              <div className="border border-dashed border-[#BA2F2F]/60 dark:border-neutral-700 w-full max-w-md h-40 flex items-center justify-center bg-[#BA2F2F]/5 dark:bg-neutral-950 cursor-pointer hover:border-[#BA2F2F] dark:hover:border-neutral-400 transition-colors">
+                <span className="text-xs uppercase tracking-[0.14em] text-[#BA2F2F] dark:text-zinc-500 font-semibold">
+                  Click to browse or drop file
+                </span>
+              </div>
+              <p className="text-[11px] text-[#040101]/60 dark:text-neutral-600">
+                Files are saved to public/assets/events/
+              </p>
             </div>
-            <p className="text-[11px] text-[#040101]/60 dark:text-neutral-600">
-              Files are saved to public/assets/events/
-            </p>
-          </div>
-        )}
+          ))}
       </ImageModal>
     </section>
   );
