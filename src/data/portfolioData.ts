@@ -40,7 +40,7 @@ export interface HackathonEvent {
   id: string;
   name: string;
   date: string;
-  achievement: string;
+  achievement?: string;
   badgeColor: 'amber' | 'emerald' | 'indigo' | 'purple' | 'blue' | 'rose';
   location: string;
   description: string;
@@ -506,15 +506,39 @@ export const hackathons: HackathonEvent[] = [
   {
     id: 'codequest-2026',
     name: 'CodeQuest 2026',
-    date: 'April 2026',
-    achievement: 'National Level Finalist (Top of 2,500+)',
+    date: '12 April 2026',
+    achievement: 'Top 108 Finalist (of 2,400+)',
     badgeColor: 'emerald',
-    location: 'Hyderabad',
-    description: 'National Level Finalist out of 2,500+ participants. Traveled to Hyderabad for the finals.',
+    location: 'Hyderabad, India',
+    description:
+      'Selected among the Top 108 National Finalists out of 2,400+ participants for the offline Grand Finale in Hyderabad on 12 April 2026. Qualified through three elimination rounds: Round 1 (Screening), Round 2 (built DocuSense AI Agent on the mandatory Supervity platform), and Round 3 (1-on-1 technical project interview & explanation), before building NeverOut live at the Hyderabad offline finals.',
+    projectShowcased: 'DocuSense AI Agent (R2) & NeverOut (Finals)',
     mediaSlots: [
-      { type: 'venue', caption: 'Hyderabad event venue photos' },
-      { type: 'stage', caption: 'Hackathon floor shots' },
-      { type: 'travel', caption: 'Travel and event photos' },
+      {
+        type: 'certificate',
+        caption: 'CodeQuest 2026 Certificate of Excellence',
+        imageUrl: '/assets/events/codequest-2026-certificate.jpg',
+      },
+      {
+        type: 'floor',
+        caption: 'Final Round Builder Pass & coding NeverOut',
+        imageUrl: '/assets/events/codequest-2026-builder-pass.jpg',
+      },
+      {
+        type: 'venue',
+        caption: 'CodeQuest 2026 Final Round — Hyderabad',
+        imageUrl: '/assets/events/codequest-2026-standee.jpg',
+      },
+      {
+        type: 'stage',
+        caption: 'Hyderabad Finale stage & session',
+        imageUrl: '/assets/events/codequest-2026-stage.jpg',
+      },
+      {
+        type: 'travel',
+        caption: 'On-site at CodeQuest Hyderabad venue',
+        imageUrl: '/assets/events/codequest-2026-venue.jpg',
+      },
     ],
   },
   {
@@ -535,7 +559,6 @@ export const hackathons: HackathonEvent[] = [
     id: 'aiboomi-2026',
     name: 'AIBoomi Startup Weekend Hackathon',
     date: 'Jan 2026',
-    achievement: 'Rapid Prototype Finalist',
     badgeColor: 'rose',
     location: 'Pune',
     description: 'Engineered the initial prototype of Pofix during an intensive 54-hour sprint.',

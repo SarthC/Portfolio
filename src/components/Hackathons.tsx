@@ -41,10 +41,12 @@ const Hackathons: React.FC = () => {
                   <span className="text-[10px] text-[#BA2F2F] dark:text-neutral-600 uppercase tracking-widest font-bold">
                     EVENT #{String(idx + 1).padStart(2, '0')}
                   </span>
-                  <span className="inline-flex items-center gap-1.5 border border-[#BA2F2F] dark:border-neutral-700 text-[10px] uppercase tracking-[0.14em] px-2.5 py-1 text-[#BA2F2F] dark:text-white font-semibold">
-                    <Trophy size={11} className="mr-0.5 text-[#BA2F2F] dark:text-white" />
-                    {hack.achievement}
-                  </span>
+                  {hack.achievement && (
+                    <span className="inline-flex items-center gap-1.5 border border-[#BA2F2F] dark:border-neutral-700 text-[10px] uppercase tracking-[0.14em] px-2.5 py-1 text-[#BA2F2F] dark:text-white font-semibold">
+                      <Trophy size={11} className="mr-0.5 text-[#BA2F2F] dark:text-white" />
+                      {hack.achievement}
+                    </span>
+                  )}
                 </div>
 
                 {/* Event Name */}
