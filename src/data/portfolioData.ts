@@ -539,6 +539,21 @@ export const hackathons: HackathonEvent[] = [
         caption: 'On-site at CodeQuest Hyderabad venue',
         imageUrl: '/assets/events/codequest-2026-venue.jpg',
       },
+      {
+        type: 'certificate',
+        caption: 'CodeQuest 2026 Certificate of Excellence (Close-up)',
+        imageUrl: '/assets/events/codequest-2026-certificate-closeup.jpg',
+      },
+      {
+        type: 'group',
+        caption: 'CodeQuest 2026 National Finalists group photo',
+        imageUrl: '/assets/events/codequest-2026-finalists-group.jpg',
+      },
+      {
+        type: 'venue',
+        caption: 'CodeQuest 2026 outdoor networking & finale',
+        imageUrl: '/assets/events/codequest-2026-outdoor-floor.jpg',
+      },
     ],
   },
   {
@@ -599,6 +614,11 @@ export const hackathons: HackathonEvent[] = [
         type: 'swag',
         caption: 'AIBoomi participant kit',
         imageUrl: '/assets/events/aiboomi-2026-notebook.jpg',
+      },
+      {
+        type: 'floor',
+        caption: 'Building at the AIBoomi workstation',
+        imageUrl: '/assets/events/aiboomi-2026-hacking-desk.jpg',
       },
       {
         type: 'group',
