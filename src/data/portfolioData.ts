@@ -558,14 +558,53 @@ export const hackathons: HackathonEvent[] = [
   {
     id: 'aiboomi-2026',
     name: 'AIBoomi Startup Weekend Hackathon',
-    date: 'Jan 2026',
+    date: '31 Jan – 1 Feb 2026',
     badgeColor: 'rose',
-    location: 'Pune',
-    description: 'Engineered the initial prototype of Pofix during an intensive 54-hour sprint.',
+    location: 'Mindtickle, Pune (SaaSBoomi)',
+    description: 'Engineered the initial prototype of Pofix during an intensive 24-hour sprint at AIBoomi Startup Weekend Pune.',
     projectShowcased: 'Pofix',
+    teamName: 'Pothole Dealers',
     mediaSlots: [
-      { type: 'stage', caption: 'Pitch deck presentation' },
-      { type: 'team', caption: 'Working prototype demo' },
+      {
+        type: 'floor',
+        caption: 'Coding Po-Fix at AIBoomi Startup Weekend',
+        imageUrl: '/assets/events/aiboomi-2026-coding-pofix.jpg',
+      },
+      {
+        type: 'team',
+        caption: 'Team Pothole Dealers (#25) desk',
+        imageUrl: '/assets/events/aiboomi-2026-pothole-dealers.jpg',
+      },
+      {
+        type: 'stage',
+        caption: 'Pitching to the jury panel',
+        imageUrl: '/assets/events/aiboomi-2026-pitching.jpg',
+      },
+      {
+        type: 'team',
+        caption: '24-hour sprint collaboration',
+        imageUrl: '/assets/events/aiboomi-2026-team-hacking.jpg',
+      },
+      {
+        type: 'venue',
+        caption: 'AIBoomi Startup Weekend Pune 2026',
+        imageUrl: '/assets/events/aiboomi-2026-banner.jpg',
+      },
+      {
+        type: 'venue',
+        caption: 'Ecosystem partners at Mindtickle',
+        imageUrl: '/assets/events/aiboomi-2026-partners.jpg',
+      },
+      {
+        type: 'swag',
+        caption: 'AIBoomi participant kit',
+        imageUrl: '/assets/events/aiboomi-2026-notebook.jpg',
+      },
+      {
+        type: 'group',
+        caption: 'AIBoomi Pune 2026 builders & mentors',
+        imageUrl: '/assets/events/aiboomi-2026-group.jpg',
+      },
     ],
   },
   {
