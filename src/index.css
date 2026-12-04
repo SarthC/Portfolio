@@ -133,3 +133,80 @@ html:not(.dark) .bg-black {
 html:not(.dark) .text-black {
   color: #040101;
 }
+
+/* Interactive Scattered Arc Photo Deck for Hackathons & Events */
+.event-fan-wrapper {
+  --card-trans-duration: 900ms;
+  --card-trans-easing: linear(
+    0, 0.01 0.8%, 0.038 1.6%, 0.154 3.4%, 0.781 9.7%, 1.01 12.5%,
+    1.089 13.8%, 1.153 15.2%, 1.195 16.6%, 1.219 18%, 1.224 19.7%,
+    1.208 21.6%, 1.172 23.6%, 1.057 28.6%, 1.007 31.2%, 0.969 34.1%,
+    0.951 37.1%, 0.953 40.9%, 0.998 50.4%, 1.011 56%, 0.998 74.7%, 1
+  );
+  --card-border-radius: 10px;
+  --card-width: clamp(120px, 18vw, 190px);
+  --radius: clamp(260px, 44vw, 460px);
+  --arc-size: 0.34;
+  --arc-center: 0.75;
+  --arc-start: calc(var(--arc-center) - var(--arc-size) / 2);
+  --arc-shift: 0;
+  --arc-shift-delta: 0.014;
+
+  position: relative;
+  width: var(--card-width);
+  aspect-ratio: 4 / 5.5;
+  margin: 0 auto;
+}
+
+.event-fan-card {
+  --arc-step: calc(var(--arc-size) / max(1, var(--cards) - 1));
+  position: absolute;
+  inset: 0;
+  width: var(--card-width);
+  aspect-ratio: 4 / 5.5;
+  background: #111;
+  border-radius: var(--card-border-radius);
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.55);
+  offset-path: circle(var(--radius) at 50% 100%);
+  offset-distance: calc(
+    (var(--arc-start) + (var(--card-i) - 1) * var(--arc-step) + var(--arc-shift)) * 100%
+  );
+  offset-rotate: auto;
+  offset-anchor: 50% 0%;
+  transition: all var(--card-trans-duration) var(--card-trans-easing);
+  cursor: pointer;
+  overflow: hidden;
+  padding: 0;
+}
+
+.event-fan-wrapper[data-single="true"] .event-fan-card {
+  offset-distance: 75%;
+}
+
+.event-fan-card:hover {
+  offset-anchor: 50% 14%;
+  border-color: #BA2F2F;
+  z-index: 30 !important;
+  box-shadow: 0 22px 45px rgba(186, 47, 47, 0.35);
+}
+
+.event-fan-card:hover + .event-fan-card {
+  --arc-shift: calc(var(--arc-shift-delta) * 2.5);
+}
+.event-fan-card:hover + .event-fan-card + .event-fan-card {
+  --arc-shift: calc(var(--arc-shift-delta) * 1.6);
+}
+.event-fan-card:hover + .event-fan-card + .event-fan-card + .event-fan-card {
+  --arc-shift: calc(var(--arc-shift-delta) * 0.8);
+}
+
+.event-fan-card:has(+ .event-fan-card:hover) {
+  --arc-shift: calc(var(--arc-shift-delta) * -2.5);
+}
+.event-fan-card:has(+ .event-fan-card + .event-fan-card:hover) {
+  --arc-shift: calc(var(--arc-shift-delta) * -1.6);
+}
+.event-fan-card:has(+ .event-fan-card + .event-fan-card + .event-fan-card:hover) {
+  --arc-shift: calc(var(--arc-shift-delta) * -0.8);
+}

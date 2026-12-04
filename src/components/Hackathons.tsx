@@ -8,10 +8,19 @@ import {
   ChevronLeft,
   ChevronRight,
   X,
+  Grid,
+  ZoomIn,
 } from 'lucide-react';
 import { hackathons } from '../data/portfolioData';
 import type { HackathonEvent } from '../data/portfolioData';
 import ImageModal from './ui/ImageModal';
+
+const STACK_TRANSFORMS = [
+  'rotate-[-6deg] -translate-x-2 translate-y-1 group-hover:rotate-[-11deg] group-hover:-translate-x-4',
+  'rotate-[5deg] translate-x-2 translate-y-0.5 group-hover:rotate-[10deg] group-hover:translate-x-4',
+  'rotate-[-2deg] -translate-x-0.5 group-hover:rotate-[-4deg] group-hover:-translate-x-1.5',
+  'rotate-0 group-hover:scale-[1.03]',
+];
 
 const Hackathons: React.FC = () => {
   const [selectedSlot, setSelectedSlot] = useState<{
@@ -19,34 +28,48 @@ const Hackathons: React.FC = () => {
     caption: string;
   } | null>(null);
 
-  const [galleryEvent, setGalleryEvent] = useState<{
-    event: HackathonEvent;
-    activeIndex: number;
-  } | null>(null);
+  const [galleryEvent, setGalleryEvent] = useState<HackathonEvent | null>(null);
+  const [selectedPhotoIndex, setSelectedPhotoIndex] = useState<number | null>(null);
 
   const galleryPhotos =
-    galleryEvent?.event.mediaSlots.filter((slot) => Boolean(slot.imageUrl)) || [];
+    galleryEvent?.mediaSlots.filter((slot) => Boolean(slot.imageUrl)) || [];
+
+  const openGallery = (event: HackathonEvent, startZoomedIndex: number | null = null) => {
+    setGalleryEvent(event);
+    setSelectedPhotoIndex(startZoomedIndex);
+  };
+
+  const closeGallery = () => {
+    setGalleryEvent(null);
+    setSelectedPhotoIndex(null);
+  };
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (!galleryEvent) return;
       if (e.key === 'Escape') {
-        setGalleryEvent(null);
-      } else if (e.key === 'ArrowRight' && galleryPhotos.length > 1) {
-        setGalleryEvent((prev) =>
-          prev
-            ? { ...prev, activeIndex: (prev.activeIndex + 1) % galleryPhotos.length }
-            : null
+        if (selectedPhotoIndex !== null && galleryPhotos.length > 1) {
+          setSelectedPhotoIndex(null);
+        } else {
+          closeGallery();
+        }
+      } else if (
+        e.key === 'ArrowRight' &&
+        selectedPhotoIndex !== null &&
+        galleryPhotos.length > 1
+      ) {
+        setSelectedPhotoIndex((prev) =>
+          prev !== null ? (prev + 1) % galleryPhotos.length : 0
         );
-      } else if (e.key === 'ArrowLeft' && galleryPhotos.length > 1) {
-        setGalleryEvent((prev) =>
-          prev
-            ? {
-                ...prev,
-                activeIndex:
-                  (prev.activeIndex - 1 + galleryPhotos.length) % galleryPhotos.length,
-              }
-            : null
+      } else if (
+        e.key === 'ArrowLeft' &&
+        selectedPhotoIndex !== null &&
+        galleryPhotos.length > 1
+      ) {
+        setSelectedPhotoIndex((prev) =>
+          prev !== null
+            ? (prev - 1 + galleryPhotos.length) % galleryPhotos.length
+            : 0
         );
       }
     };
@@ -60,7 +83,7 @@ const Hackathons: React.FC = () => {
       document.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = '';
     };
-  }, [galleryEvent, galleryPhotos.length]);
+  }, [galleryEvent, selectedPhotoIndex, galleryPhotos.length]);
 
   return (
     <section id="hackathons" className="section-padding border-b border-[#BA2F2F] dark:border-neutral-800">
@@ -78,7 +101,7 @@ const Hackathons: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {hackathons.map((hack, idx) => {
             const realPhotos = hack.mediaSlots.filter((slot) => Boolean(slot.imageUrl));
-            const remainingCount = Math.max(0, realPhotos.length - 1);
+            const stackPreview = realPhotos.slice(0, 4).reverse();
 
             return (
               <div
@@ -140,45 +163,68 @@ const Hackathons: React.FC = () => {
                   )}
                 </div>
 
-                {/* Media Gallery / Single Cover Photo + "+N Photos" Button */}
+                {/* Media Gallery: Compact Stacked Photo Deck */}
                 <div>
                   <span className="text-[10px] uppercase tracking-[0.24em] font-semibold text-[#BA2F2F] dark:text-neutral-500 mb-3 block">
                     DOCUMENTATION &amp; PROOF GALLERY
                   </span>
 
                   {realPhotos.length > 0 ? (
-                    <div className="space-y-3">
-                      <button
-                        type="button"
-                        onClick={() => setGalleryEvent({ event: hack, activeIndex: 0 })}
-                        className="relative w-full h-48 sm:h-52 border border-[#BA2F2F]/40 dark:border-neutral-700 overflow-hidden bg-black group cursor-pointer block text-left"
-                      >
-                        <img
-                          src={realPhotos[0].imageUrl}
-                          alt={realPhotos[0].caption}
-                          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent flex items-end justify-between gap-3 p-3.5">
-                          <span className="text-[11px] uppercase tracking-[0.1em] text-white font-semibold leading-snug line-clamp-1">
-                            {realPhotos[0].caption}
-                          </span>
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#BA2F2F] text-white text-[10px] font-bold uppercase tracking-[0.12em] flex-shrink-0 group-hover:bg-white group-hover:text-black transition-colors">
+                    <div
+                      onClick={() => openGallery(hack, realPhotos.length === 1 ? 0 : null)}
+                      role="button"
+                      tabIndex={0}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          openGallery(hack, realPhotos.length === 1 ? 0 : null);
+                        }
+                      }}
+                      className="group flex flex-col sm:flex-row items-center gap-5 p-4 border border-[#BA2F2F]/30 dark:border-neutral-800 bg-[#BA2F2F]/[0.03] dark:bg-neutral-950/60 hover:border-[#BA2F2F] dark:hover:border-neutral-500 transition-colors cursor-pointer"
+                    >
+                      {/* Tightly Stacked Photos */}
+                      <div className="relative w-36 h-28 flex-shrink-0">
+                        {stackPreview.map((photo, sIdx) => {
+                          const styleIdx =
+                            STACK_TRANSFORMS.length - stackPreview.length + sIdx;
+                          return (
+                            <div
+                              key={photo.imageUrl}
+                              className={`absolute inset-0 rounded-md overflow-hidden border-2 border-white/80 dark:border-neutral-700 shadow-md bg-black transition-all duration-300 ease-out ${
+                                STACK_TRANSFORMS[Math.max(0, styleIdx)]
+                              }`}
+                              style={{ zIndex: sIdx + 1 }}
+                            >
+                              <img
+                                src={photo.imageUrl}
+                                alt={photo.caption}
+                                className="w-full h-full object-cover"
+                              />
+                            </div>
+                          );
+                        })}
+
+                        {/* Hover Overlay Button on Stack */}
+                        <div className="absolute inset-0 z-10 flex items-center justify-center rounded-md bg-black/55 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#BA2F2F] text-white text-[10px] font-bold uppercase tracking-[0.14em] shadow-lg">
                             <Images size={12} />
-                            {remainingCount > 0 ? `+${remainingCount} More` : 'View Photo'}
+                            View Images
                           </span>
                         </div>
-                      </button>
+                      </div>
 
-                      {remainingCount > 0 && (
-                        <button
-                          type="button"
-                          onClick={() => setGalleryEvent({ event: hack, activeIndex: 0 })}
-                          className="w-full py-2 px-3 border border-[#BA2F2F]/40 dark:border-neutral-700 text-[11px] font-bold uppercase tracking-[0.14em] text-[#BA2F2F] dark:text-white hover:bg-[#BA2F2F] hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors flex items-center justify-center gap-2 cursor-pointer"
-                        >
-                          <Images size={13} />
-                          <span>View All {realPhotos.length} Photos (+{remainingCount} more)</span>
-                        </button>
-                      )}
+                      {/* Compact Photo Info */}
+                      <div className="flex-1 min-w-0 text-center sm:text-left">
+                        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#040101] dark:text-white">
+                          {realPhotos.length} Event {realPhotos.length === 1 ? 'Photo' : 'Photos'}
+                        </p>
+                        <p className="text-[11px] text-[#040101]/70 dark:text-neutral-400 mt-1 line-clamp-1">
+                          {realPhotos[0].caption}
+                        </p>
+                        <p className="text-[10px] uppercase tracking-[0.12em] text-[#BA2F2F] dark:text-neutral-400 mt-2 font-semibold">
+                          Hover &amp; click stack to view all
+                        </p>
+                      </div>
                     </div>
                   ) : (
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
@@ -211,117 +257,124 @@ const Hackathons: React.FC = () => {
         </div>
       </div>
 
-      {/* Full Event Gallery Modal (All Photos + Carousel + Thumbnails) */}
+      {/* Event Gallery Modal (Grid View + Click-to-Zoom) */}
       {galleryEvent && galleryPhotos.length > 0 && (
         <div
-          className="fixed inset-0 bg-black/90 backdrop-blur-md z-50 flex flex-col items-center justify-center p-4 sm:p-6 animate-fade-in"
-          onClick={() => setGalleryEvent(null)}
+          className="fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-center justify-center p-4 sm:p-6 animate-fade-in"
+          onClick={closeGallery}
         >
           <div
-            className="bg-[#FEFDFD] dark:bg-black border border-[#BA2F2F] dark:border-neutral-700 max-w-5xl w-full max-h-[92vh] overflow-y-auto shadow-2xl"
+            className="bg-[#FEFDFD] dark:bg-black border border-[#BA2F2F] dark:border-neutral-700 max-w-6xl w-full max-h-[92vh] overflow-y-auto shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
-            <div className="flex items-center justify-between gap-4 p-5 border-b border-[#BA2F2F]/25 dark:border-neutral-800">
+            <div className="sticky top-0 z-10 bg-[#FEFDFD] dark:bg-black flex items-center justify-between gap-4 p-5 border-b border-[#BA2F2F]/25 dark:border-neutral-800">
               <div className="min-w-0">
                 <span className="text-[10px] uppercase tracking-[0.22em] text-[#BA2F2F] font-bold block mb-0.5">
-                  EVENT GALLERY &bull; {galleryEvent.activeIndex + 1} / {galleryPhotos.length}
+                  {selectedPhotoIndex !== null
+                    ? `PHOTO ${selectedPhotoIndex + 1} / ${galleryPhotos.length}`
+                    : `ALL ${galleryPhotos.length} EVENT PHOTOS — CLICK ANY TO ZOOM`}
                 </span>
                 <h3 className="font-heading text-lg sm:text-xl font-bold text-[#040101] dark:text-white truncate">
-                  {galleryEvent.event.name}
+                  {galleryEvent.name}
                 </h3>
               </div>
-              <button
-                type="button"
-                onClick={() => setGalleryEvent(null)}
-                className="w-9 h-9 border border-[#BA2F2F] dark:border-neutral-700 flex items-center justify-center text-[#BA2F2F] dark:text-white hover:bg-[#BA2F2F] hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors flex-shrink-0 cursor-pointer"
-                aria-label="Close gallery"
-              >
-                <X size={16} />
-              </button>
+
+              <div className="flex items-center gap-2 flex-shrink-0">
+                {selectedPhotoIndex !== null && galleryPhotos.length > 1 && (
+                  <button
+                    type="button"
+                    onClick={() => setSelectedPhotoIndex(null)}
+                    className="inline-flex items-center gap-1.5 px-3 py-2 border border-[#BA2F2F] dark:border-neutral-700 text-[#BA2F2F] dark:text-white text-[11px] font-bold uppercase tracking-[0.14em] hover:bg-[#BA2F2F] hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors cursor-pointer"
+                  >
+                    <Grid size={13} />
+                    <span>All Photos</span>
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={closeGallery}
+                  className="w-9 h-9 border border-[#BA2F2F] dark:border-neutral-700 flex items-center justify-center text-[#BA2F2F] dark:text-white hover:bg-[#BA2F2F] hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors cursor-pointer"
+                  aria-label="Close gallery"
+                >
+                  <X size={16} />
+                </button>
+              </div>
             </div>
 
-            {/* Main Image Viewer */}
-            <div className="p-5 space-y-4">
-              <div className="relative bg-black border border-[#BA2F2F]/25 dark:border-neutral-800 flex items-center justify-center min-h-[300px] sm:min-h-[420px]">
-                <img
-                  src={galleryPhotos[galleryEvent.activeIndex].imageUrl}
-                  alt={galleryPhotos[galleryEvent.activeIndex].caption}
-                  className="w-full max-h-[60vh] object-contain"
-                />
-
-                {galleryPhotos.length > 1 && (
-                  <>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setGalleryEvent((prev) =>
-                          prev
-                            ? {
-                                ...prev,
-                                activeIndex:
-                                  (prev.activeIndex - 1 + galleryPhotos.length) %
-                                  galleryPhotos.length,
-                              }
-                            : null
-                        )
-                      }
-                      className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 bg-black/75 border border-white/25 text-white flex items-center justify-center hover:bg-[#BA2F2F] transition-colors cursor-pointer"
-                      aria-label="Previous photo"
-                    >
-                      <ChevronLeft size={20} />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setGalleryEvent((prev) =>
-                          prev
-                            ? {
-                                ...prev,
-                                activeIndex: (prev.activeIndex + 1) % galleryPhotos.length,
-                              }
-                            : null
-                        )
-                      }
-                      className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 bg-black/75 border border-white/25 text-white flex items-center justify-center hover:bg-[#BA2F2F] transition-colors cursor-pointer"
-                      aria-label="Next photo"
-                    >
-                      <ChevronRight size={20} />
-                    </button>
-                  </>
-                )}
-              </div>
-
-              {/* Active Caption */}
-              <p className="text-xs sm:text-sm uppercase tracking-[0.12em] font-semibold text-[#040101] dark:text-neutral-200 text-center">
-                {galleryPhotos[galleryEvent.activeIndex].caption}
-              </p>
-
-              {/* Thumbnail Strip (All Photos Visible to Pick) */}
-              {galleryPhotos.length > 1 && (
-                <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2.5 pt-2 border-t border-[#BA2F2F]/20 dark:border-neutral-800">
+            {/* Modal Body: Clean Grid of All Photos OR Zoomed Single Photo */}
+            <div className="p-5 sm:p-6">
+              {selectedPhotoIndex === null ? (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                   {galleryPhotos.map((photo, pIdx) => (
                     <button
-                      key={pIdx}
+                      key={photo.imageUrl}
                       type="button"
-                      onClick={() =>
-                        setGalleryEvent((prev) =>
-                          prev ? { ...prev, activeIndex: pIdx } : null
-                        )
-                      }
-                      className={`relative h-16 sm:h-20 overflow-hidden border-2 transition-all cursor-pointer ${
-                        pIdx === galleryEvent.activeIndex
-                          ? 'border-[#BA2F2F] dark:border-white scale-[1.02]'
-                          : 'border-transparent opacity-60 hover:opacity-100'
-                      }`}
+                      onClick={() => setSelectedPhotoIndex(pIdx)}
+                      className="group relative border border-[#BA2F2F]/30 dark:border-neutral-800 bg-black overflow-hidden text-left cursor-pointer hover:border-[#BA2F2F] dark:hover:border-white transition-all"
                     >
-                      <img
-                        src={photo.imageUrl}
-                        alt={photo.caption}
-                        className="w-full h-full object-cover"
-                      />
+                      <div className="aspect-[4/3] w-full overflow-hidden bg-neutral-950">
+                        <img
+                          src={photo.imageUrl}
+                          alt={photo.caption}
+                          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                        />
+                      </div>
+                      <div className="p-3 bg-[#FEFDFD] dark:bg-neutral-950 border-t border-[#BA2F2F]/20 dark:border-neutral-800 flex items-center justify-between gap-2">
+                        <span className="text-[11px] uppercase tracking-[0.08em] font-semibold text-[#040101] dark:text-neutral-200 line-clamp-1">
+                          {photo.caption}
+                        </span>
+                        <ZoomIn
+                          size={14}
+                          className="text-[#BA2F2F] dark:text-neutral-400 flex-shrink-0 group-hover:scale-110 transition-transform"
+                        />
+                      </div>
                     </button>
                   ))}
+                </div>
+              ) : (
+                <div className="flex flex-col items-center gap-4">
+                  <div className="relative w-full flex items-center justify-center bg-black border border-[#BA2F2F]/25 dark:border-neutral-800">
+                    <img
+                      src={galleryPhotos[selectedPhotoIndex].imageUrl}
+                      alt={galleryPhotos[selectedPhotoIndex].caption}
+                      className="max-w-full max-h-[68vh] object-contain"
+                    />
+
+                    {galleryPhotos.length > 1 && (
+                      <>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setSelectedPhotoIndex(
+                              (selectedPhotoIndex - 1 + galleryPhotos.length) %
+                                galleryPhotos.length
+                            )
+                          }
+                          className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 bg-black/75 border border-white/25 text-white flex items-center justify-center hover:bg-[#BA2F2F] transition-colors cursor-pointer"
+                          aria-label="Previous photo"
+                        >
+                          <ChevronLeft size={20} />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setSelectedPhotoIndex(
+                              (selectedPhotoIndex + 1) % galleryPhotos.length
+                            )
+                          }
+                          className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 bg-black/75 border border-white/25 text-white flex items-center justify-center hover:bg-[#BA2F2F] transition-colors cursor-pointer"
+                          aria-label="Next photo"
+                        >
+                          <ChevronRight size={20} />
+                        </button>
+                      </>
+                    )}
+                  </div>
+
+                  <p className="text-xs sm:text-sm uppercase tracking-[0.14em] text-[#040101] dark:text-white font-semibold text-center">
+                    {galleryPhotos[selectedPhotoIndex].caption}
+                  </p>
                 </div>
               )}
             </div>

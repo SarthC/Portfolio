@@ -18,27 +18,39 @@ const Navbar: React.FC = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('');
 
-  // Track active section via IntersectionObserver
+  // Track active section reliably on scroll & hash navigation
   useEffect(() => {
     const sectionIds = navLinks.map((l) => l.href.replace('#', ''));
-    const observers: IntersectionObserver[] = [];
 
-    sectionIds.forEach((id) => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      const observer = new IntersectionObserver(
-        ([entry]) => {
-          if (entry.isIntersecting) {
-            setActiveSection(id);
-          }
-        },
-        { rootMargin: '-20% 0px -60% 0px', threshold: 0 }
-      );
-      observer.observe(el);
-      observers.push(observer);
-    });
+    const updateActiveSection = () => {
+      const triggerY = window.innerHeight * 0.32;
+      let current = '';
 
-    return () => observers.forEach((o) => o.disconnect());
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= triggerY) {
+          current = id;
+        }
+      }
+
+      // If scrolled to the very bottom, highlight the last section
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
+        current = sectionIds[sectionIds.length - 1];
+      }
+
+      setActiveSection(current);
+    };
+
+    updateActiveSection();
+    window.addEventListener('scroll', updateActiveSection, { passive: true });
+    window.addEventListener('hashchange', updateActiveSection);
+
+    return () => {
+      window.removeEventListener('scroll', updateActiveSection);
+      window.removeEventListener('hashchange', updateActiveSection);
+    };
   }, []);
 
   // Lock body scroll when mobile menu is open
@@ -91,6 +103,7 @@ const Navbar: React.FC = () => {
                   <a
                     key={link.href}
                     href={link.href}
+                    onClick={() => setActiveSection(sectionId)}
                     className={`whitespace-nowrap text-[10px] 2xl:text-xs uppercase tracking-[0.12em] 2xl:tracking-[0.18em] font-medium transition-colors ${isActive
                         ? 'text-[#BA2F2F] dark:text-white font-semibold underline underline-offset-8 decoration-2 decoration-[#BA2F2F] dark:decoration-white'
                         : 'text-[#040101]/70 hover:text-[#BA2F2F] dark:text-neutral-400 dark:hover:text-white'
