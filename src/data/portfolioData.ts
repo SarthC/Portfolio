@@ -559,15 +559,30 @@ export const hackathons: HackathonEvent[] = [
   {
     id: 'sih-2025',
     name: 'Smart India Hackathon 2025',
-    date: '2025',
-    achievement: 'Top 200 Teams — MIT ADT University',
+    date: '18–19 Sept 2025',
+    achievement: 'Top 200 Teams — Internal Software Category',
     badgeColor: 'indigo',
     location: 'MIT ADT University, Pune',
-    description: 'Led Team Farmio to secure a spot in the Top 200 teams at MIT ADT University.',
-    teamName: 'Team Farmio',
+    description:
+      'Led Team Farmio as Team Lead to secure a Top 200 spot in the Internal Software Category at MIT ADT University (18–19 September 2025). Built Farmio, a farmer e-commerce platform where farmers can rent agricultural tools to other farmers, sell farm produce directly to restaurants, and earn FarmCoins redeemable for discounts.',
+    projectShowcased: 'Farmio',
+    teamName: 'Team Farmio (Team Lead)',
     mediaSlots: [
-      { type: 'team', caption: 'Team ideation photos' },
-      { type: 'stage', caption: 'Campus round presentation' },
+      {
+        type: 'certificate',
+        caption: 'Internal SIH 2025 Certificate of Participation',
+        imageUrl: '/assets/events/sih-2025-certificate.png',
+      },
+      {
+        type: 'team',
+        caption: 'Team Farmio at MIT ADT University',
+        imageUrl: '/assets/events/sih-2025-team-dome.jpg',
+      },
+      {
+        type: 'team',
+        caption: 'Team Farmio — Internal SIH 2025',
+        imageUrl: '/assets/events/sih-2025-team-campus.jpg',
+      },
     ],
   },
   {
