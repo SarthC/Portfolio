@@ -485,16 +485,134 @@ const projects: ProjectItem[] = [
   {
     id: 'netsage',
     title: 'NetSage AI',
-    tagline: 'AI-assisted network troubleshooting for Cisco environments',
+    tagline: 'AI-Assisted Network Troubleshooting & HITL Diagnostics for Cisco Packet Tracer',
     category: 'AI/ML',
-    techStack: ['AI Integration', 'Cisco Packet Tracer', 'Vercel'],
+    role: 'AI & Full-Stack Developer (Cisco-AICTE VIP)',
+    timeline: 'Jun – Aug 2026',
+    featured: true,
+    heroImage: '/assets/projects/netsage/netsage-dashboard.png',
+    githubUrl: 'https://github.com/SarthC/Netsage-AI',
+    techStack: [
+      'React',
+      'Vite',
+      'Chart.js',
+      'Python',
+      'HTTP REST API',
+      'Cisco Packet Tracer',
+      'Cisco IOS',
+      'Swiss Modernism 2.0 CSS',
+      'Vercel',
+    ],
     impactMetrics: [
-      'Deployed on Vercel with high-availability serverless routines',
-      'Streamlined network topology diagnostic cycle times',
+      '32 documented Packet Tracer lab troubleshooting cases (VLANs, Gateways, DHCP, Routing, ACLs, NAT, STP)',
+      '8 deterministic Cisco IOS validation rules preventing LLM hallucinations on networking facts',
+      '5 documented Responsible AI error-correction cases with human reviewer audit trail',
+      '100% Human-in-the-Loop (HITL) review enforcement with zero automated write commands to devices',
     ],
     description:
-      'Designed and engineered this AI-assisted network troubleshooting tool specifically for Cisco Packet Tracer to automate diagnostic flows.',
-    featured: true,
+      'An end-to-end, AI-assisted network troubleshooting platform built for Cisco Packet Tracer lab networks during the Cisco-AICTE Virtual Internship. Combines a deterministic Python IOS rule checker with AI/heuristic root-cause diagnosis and a mandatory Human-in-the-Loop (HITL) review gate.',
+    detailedOverview:
+      'NetSage AI bridges the gap between knowing isolated Cisco CLI commands and diagnosing multi-layer network failures across VLANs, routing, DHCP, DNS, ACLs, and NAT. Built on a 6-endpoint Python HTTP backend (server.py) and a Swiss Modernism 2.0 React + Vite analytics dashboard, it parses Cisco IOS show-command outputs through an 8-rule deterministic validator before running structured JSON AI/heuristic diagnostics—and enforces an explicit Accept, Edit, or Reject human review gate before any fix is treated as actionable.',
+    problemVsSolution: {
+      problem:
+        'Junior network engineers often know individual CLI commands but struggle to connect a high-level symptom (e.g., "PC gets an IP but cannot reach the server") to the true root cause across VLANs, routing, DHCP, DNS, ACLs, or NAT—while pure LLMs risk hallucinating destructive or invalid Cisco IOS commands.',
+      solution:
+        'NetSage AI pairs a deterministic Python rule engine (rule_checker.py) with structured JSON AI/heuristic diagnosis (ai_diagnoser.py) and a mandatory Human-in-the-Loop (HITL) review workflow (Accept, Edit, Reject) backed by a 32-case dataset and Responsible AI audit log.',
+    },
+    keyFeatures: [
+      {
+        title: 'Deterministic Python Rule Checker (8 IOS Rules)',
+        description:
+          'Parses Cisco IOS show outputs without AI involvement to catch interface status (admin/down), duplicate IPs, gateway consistency, VLAN/trunk allowed-list mismatches, missing 0.0.0.0/0 routes, DHCP helper/100% pool exhaustion, ACL implicit deny-all traps, and NAT inside/outside + overload PAT errors.',
+      },
+      {
+        title: 'Structured JSON AI & Heuristic Diagnoser',
+        description:
+          'Outputs root_cause, osi_layer, evidence, next_command, and fix_steps in strict JSON, defaulting to pre-computed mock responses for zero-cost deterministic testing with keyword-based heuristic fallback.',
+      },
+      {
+        title: 'Human-in-the-Loop (HITL) Review Gate',
+        description:
+          'Enforces 100% human oversight—engineers must explicitly Accept, Edit, or Reject every AI-generated diagnosis before execution, ensuring zero automated write commands hit network devices.',
+      },
+      {
+        title: 'Responsible AI Audit Log',
+        description:
+          'Tracks 5 documented real-world cases where the AI made a mistake (e.g., over-permissive "permit ip any any" ACLs, missing NAT overload, or wrong OSI layer classification) and records the human correction and lesson learned.',
+      },
+      {
+        title: '6-Endpoint Python Backend & 32-Case Explorer',
+        description:
+          'Lightweight Python HTTP server (Port 8000) exposing /api/cases, /api/diagnose, /api/diagnose/custom, /api/stats, /api/reviews, and /api/responsible-ai, paired with a searchable 32-case explorer.',
+      },
+      {
+        title: 'Chart.js Analytics & Swiss Modernism 2.0 UI',
+        description:
+          'Visualizes issue-type distribution, severity breakdown, OSI layer counts, and Human-AI agreement rates on a 12-column CSS grid with Inter and JetBrains Mono typography.',
+      },
+    ],
+    engineeringChallenges: [
+      {
+        title: 'Preventing LLM Hallucinations on Cisco IOS Facts',
+        description:
+          'Separated deterministic fact-checking (rule_checker.py) from probabilistic reasoning (ai_diagnoser.py) so hard config facts like duplicate IPs, trunk mismatches, and DHCP exhaustion are caught reliably before AI synthesis.',
+      },
+      {
+        title: 'Zero-Cost Deterministic Testing & Offline Resilience',
+        description:
+          'Implemented pre-computed mock JSON caching (mock_ai_responses.json) and a keyword-driven heuristic fallback engine so diagnostics work reliably even without live LLM API keys.',
+      },
+    ],
+    techStackLayers: [
+      {
+        layer: 'Frontend & Visualization',
+        technologies: ['React', 'Vite', 'Chart.js', 'Swiss Modernism 2.0 CSS (12-col Grid)', 'Inter & JetBrains Mono'],
+      },
+      {
+        layer: 'Backend & REST API',
+        technologies: ['Python HTTP Server (server.py)', '6 JSON REST Endpoints', 'CSV Dataset (cases.csv)'],
+      },
+      {
+        layer: 'AI & Deterministic Logic',
+        technologies: ['Python Rule Engine (8 IOS Rules)', 'Structured JSON Prompting', 'Heuristic Fallback', 'HITL Review Gate'],
+      },
+      {
+        layer: 'Networking & Deployment',
+        technologies: ['Cisco Packet Tracer', 'Cisco IOS CLI', 'Vercel'],
+      },
+    ],
+    screenshots: [
+      {
+        src: '/assets/projects/netsage/netsage-dashboard.png',
+        caption: 'System Diagnostics Dashboard — 32 Lab Cases, Severity & Issue Type Chart.js Analytics',
+        tag: 'DASHBOARD',
+      },
+      {
+        src: '/assets/projects/netsage/netsage-workbench-top.png',
+        caption: 'Diagnostic Workbench — Case Info, Cisco IOS Show Output, Rule Checker & AI Diagnosis',
+        tag: 'WORKBENCH',
+      },
+      {
+        src: '/assets/projects/netsage/netsage-workbench-hitl.png',
+        caption: 'Actionable CLI Fix Steps & Mandatory Human-in-the-Loop (HITL) Review Gate',
+        tag: 'HITL REVIEW',
+      },
+      {
+        src: '/assets/projects/netsage/netsage-case-explorer.png',
+        caption: 'Case Explorer — Search & Filter Across 32 Packet Tracer Troubleshooting Scenarios',
+        tag: '32 CASES',
+      },
+      {
+        src: '/assets/projects/netsage/netsage-responsible-ai.png',
+        caption: 'Responsible AI Audit — Tracking 5 Human-Corrected AI Diagnoses & Safety Oversight',
+        tag: 'RESPONSIBLE AI',
+      },
+      {
+        src: '/assets/projects/netsage/netsage-responsible-ai-cases.png',
+        caption: 'AI Output vs. Human Correction Logs (NAT Overload & OSI Layer Misclassification)',
+        tag: 'AUDIT LOGS',
+      },
+    ],
   },
   {
     id: 'vakya',
