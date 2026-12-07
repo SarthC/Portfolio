@@ -9,10 +9,13 @@ import Certifications from './components/Certifications';
 import Extracurriculars from './components/Extracurriculars';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import { initScrollTypewriter } from './utils/scrollReveal';
 
 function App() {
-  // Animate elements on scroll using IntersectionObserver
+  // Animate every text block, box, and image on scroll
   useEffect(() => {
+    const cleanupTypewriter = initScrollTypewriter();
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -28,7 +31,10 @@ function App() {
       observer.observe(el);
     });
 
-    return () => observer.disconnect();
+    return () => {
+      cleanupTypewriter();
+      observer.disconnect();
+    };
   }, []);
 
   return (

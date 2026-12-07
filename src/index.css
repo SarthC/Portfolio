@@ -210,3 +210,30 @@ html:not(.dark) .text-black {
 .event-fan-card:has(+ .event-fan-card + .event-fan-card + .event-fan-card:hover) {
   --arc-shift: calc(var(--arc-shift-delta) * -0.8);
 }
+
+/* Global Scroll-Triggered Typewriter & Box/Image Reveal */
+.reveal-element {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-element.reveal-visible {
+  transform: translateY(0);
+}
+
+.is-typing::after {
+  content: '▌';
+  display: inline-block;
+  margin-left: 2px;
+  color: #BA2F2F;
+  animation: blinkCursor 0.6s steps(2, start) infinite;
+}
+
+.dark .is-typing::after {
+  color: #ffffff;
+}
+
+@keyframes blinkCursor {
+  to {
+    visibility: hidden;
+  }
+}
