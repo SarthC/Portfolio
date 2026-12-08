@@ -37,7 +37,7 @@ const ImageModal: React.FC<ImageModalProps> = ({ isOpen, onClose, title, childre
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header with Title & Close button */}
-        <div className="flex items-center justify-between p-6 border-b border-[#BA2F2F]/20 dark:border-neutral-800">
+        <div className="flex items-center justify-between p-4 sm:p-6 border-b border-[#BA2F2F]/20 dark:border-neutral-800">
           <div>
             <span className="text-[10px] uppercase tracking-[0.24em] text-[#BA2F2F] dark:text-neutral-500 block mb-1 font-semibold">
               DOCUMENT PREVIEW
@@ -56,7 +56,7 @@ const ImageModal: React.FC<ImageModalProps> = ({ isOpen, onClose, title, childre
         </div>
 
         {/* Content */}
-        <div className="p-6">{children}</div>
+        <div className="p-4 sm:p-6">{children}</div>
       </div>
     </div>
   );

@@ -4,7 +4,7 @@ import BinaryPortrait from './BinaryPortrait';
 
 const Hero: React.FC = () => {
   return (
-    <section id="about" className="relative pt-24 pb-16 sm:pt-32 sm:pb-24 border-b border-[#BA2F2F] dark:border-neutral-800">
+    <section id="about" className="relative pt-20 pb-12 sm:pt-32 sm:pb-24 border-b border-[#BA2F2F] dark:border-neutral-800">
       <div className="section-container">
         <div className="max-w-7xl mx-auto">
           {/* Eyebrow Label */}
@@ -15,7 +15,7 @@ const Hero: React.FC = () => {
           </div>
 
           {/* Main Hero Header: Wider Binary Portrait on Left, Name & Bio on Right */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start mb-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start mb-10 sm:mb-16">
             {/* Left Column: High-Resolution Wider Binary Portrait & Resume Download */}
             <div className="lg:col-span-7 xl:col-span-6 w-full flex flex-col items-start gap-4">
               <BinaryPortrait src="/assets/portrait.png" />
@@ -33,7 +33,7 @@ const Hero: React.FC = () => {
             {/* Right Column: Name, Tagline, Bio, Quick Actions */}
             <div className="lg:col-span-5 xl:col-span-6 text-left flex flex-col justify-between">
               <div>
-                <h1 className="font-heading text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold tracking-[-0.05em] leading-[0.95] text-[#040101] dark:text-white mb-6">
+                <h1 className="font-heading text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold tracking-[-0.05em] leading-[0.95] text-[#040101] dark:text-white mb-5 sm:mb-6">
                   Sarthak Choudhari
                 </h1>
 
@@ -60,7 +60,7 @@ const Hero: React.FC = () => {
                 </div>
 
                 {/* Quick Socials */}
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center gap-2 sm:gap-3">
                   <a
                     href="https://linkedin.com/in/sarthak-choudhari"
                     target="_blank"

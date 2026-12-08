@@ -30,6 +30,7 @@ const Hackathons: React.FC = () => {
 
   const [galleryEvent, setGalleryEvent] = useState<HackathonEvent | null>(null);
   const [selectedPhotoIndex, setSelectedPhotoIndex] = useState<number | null>(null);
+  const [mobileDetailEvent, setMobileDetailEvent] = useState<HackathonEvent | null>(null);
 
   const galleryPhotos =
     galleryEvent?.mediaSlots.filter((slot) => Boolean(slot.imageUrl)) || [];
@@ -102,12 +103,42 @@ const Hackathons: React.FC = () => {
           {hackathons.map((hack, idx) => {
             const realPhotos = hack.mediaSlots.filter((slot) => Boolean(slot.imageUrl));
             const stackPreview = realPhotos.slice(0, 4).reverse();
+            const previewPhoto = realPhotos[0];
 
             return (
-              <div
-                key={hack.id}
-                className="border border-[#BA2F2F] dark:border-neutral-800 bg-[#FEFDFD] dark:bg-black p-6 sm:p-8 flex flex-col justify-between"
-              >
+              <React.Fragment key={hack.id}>
+              <article className="md:hidden grid grid-cols-[5.5rem_minmax(0,1fr)] gap-3 border border-[#BA2F2F] dark:border-neutral-800 bg-[#FEFDFD] dark:bg-black p-3">
+                {previewPhoto ? (
+                  <img
+                    src={previewPhoto.imageUrl}
+                    alt=""
+                    className="w-[5.5rem] h-[5.5rem] object-cover border border-[#BA2F2F]/30 dark:border-neutral-800"
+                    loading="lazy"
+                  />
+                ) : (
+                  <div className="w-[5.5rem] h-[5.5rem] flex items-center justify-center bg-[#BA2F2F]/5 dark:bg-neutral-950 border border-[#BA2F2F]/30 dark:border-neutral-800">
+                    <ImagePlus size={20} className="text-[#BA2F2F] dark:text-neutral-500" />
+                  </div>
+                )}
+                <div className="min-w-0 flex flex-col items-start justify-center">
+                  <h3 className="w-full font-heading text-sm font-semibold tracking-tight text-[#040101] dark:text-white truncate">
+                    {hack.name}
+                  </h3>
+                  <p className="w-full text-[10px] text-[#040101]/70 dark:text-neutral-400 truncate mb-2">
+                    {hack.description}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setMobileDetailEvent(hack)}
+                    className="inline-flex items-center gap-1.5 bg-[#BA2F2F] text-white px-2.5 py-1.5 text-[9px] font-semibold uppercase tracking-wider"
+                  >
+                    <Images size={11} />
+                    Details &amp; Photos
+                  </button>
+                </div>
+              </article>
+
+              <div className="hidden md:flex border border-[#BA2F2F] dark:border-neutral-800 bg-[#FEFDFD] dark:bg-black p-6 sm:p-8 flex-col justify-between">
                 <div>
                   {/* Header row: Index & Achievement Badge */}
                   <div className="flex items-center justify-between pb-4 mb-4 border-b border-[#BA2F2F]/20 dark:border-neutral-900">
@@ -252,10 +283,70 @@ const Hackathons: React.FC = () => {
                   )}
                 </div>
               </div>
+              </React.Fragment>
             );
           })}
         </div>
       </div>
+
+      <ImageModal
+        isOpen={mobileDetailEvent !== null}
+        onClose={() => setMobileDetailEvent(null)}
+        title={mobileDetailEvent?.name}
+      >
+        {mobileDetailEvent && (
+          <div className="space-y-4">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[10px] uppercase tracking-wider text-[#BA2F2F] dark:text-neutral-400">
+              <span>{mobileDetailEvent.date}</span>
+              <span>{mobileDetailEvent.location}</span>
+              {mobileDetailEvent.achievement && (
+                <span className="font-semibold">{mobileDetailEvent.achievement}</span>
+              )}
+            </div>
+            <p className="text-xs leading-relaxed text-[#040101]/80 dark:text-neutral-300">
+              {mobileDetailEvent.description}
+            </p>
+            {(mobileDetailEvent.teamName || mobileDetailEvent.projectShowcased) && (
+              <div className="space-y-1 border-t border-[#BA2F2F]/20 dark:border-neutral-800 pt-3 text-[10px] uppercase tracking-wider">
+                {mobileDetailEvent.teamName && (
+                  <p>
+                    <span className="text-[#BA2F2F]">Team:</span> {mobileDetailEvent.teamName}
+                  </p>
+                )}
+                {mobileDetailEvent.projectShowcased && (
+                  <p>
+                    <span className="text-[#BA2F2F]">Project:</span> {mobileDetailEvent.projectShowcased}
+                  </p>
+                )}
+              </div>
+            )}
+            {mobileDetailEvent.mediaSlots.some((slot) => Boolean(slot.imageUrl)) ? (
+              <button
+                type="button"
+                onClick={() => {
+                  const event = mobileDetailEvent;
+                  setMobileDetailEvent(null);
+                  openGallery(event);
+                }}
+                className="w-full border border-[#BA2F2F]/30 dark:border-neutral-800 text-left"
+              >
+                <img
+                  src={mobileDetailEvent.mediaSlots.find((slot) => slot.imageUrl)?.imageUrl}
+                  alt=""
+                  className="w-full aspect-video object-cover"
+                />
+                <span className="block p-3 text-[10px] font-semibold uppercase tracking-wider text-[#BA2F2F] dark:text-neutral-300">
+                  View all event photos
+                </span>
+              </button>
+            ) : (
+              <p className="border border-dashed border-[#BA2F2F]/30 dark:border-neutral-800 p-3 text-[10px] text-[#040101]/60 dark:text-neutral-400">
+                No event photos are available yet.
+              </p>
+            )}
+          </div>
+        )}
+      </ImageModal>
 
       {/* Event Gallery Modal (Grid View + Click-to-Zoom) */}
       {galleryEvent && galleryPhotos.length > 0 && (

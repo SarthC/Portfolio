@@ -146,8 +146,8 @@ const Navbar: React.FC = () => {
             className="fixed inset-0 bg-black/50 backdrop-blur-sm"
             onClick={() => setMobileOpen(false)}
           />
-          <div className="fixed inset-x-0 top-16 bg-[#FEFDFD] dark:bg-black border-b border-[#BA2F2F] dark:border-neutral-800 p-8 shadow-2xl">
-            <div className="flex flex-col gap-5">
+          <div className="fixed inset-x-0 top-16 max-h-[calc(100dvh-4rem)] overflow-y-auto bg-[#FEFDFD] dark:bg-black border-b border-[#BA2F2F] dark:border-neutral-800 p-4 sm:p-8 shadow-2xl">
+            <div className="flex flex-col gap-3 sm:gap-5">
               {navLinks.map((link) => {
                 const sectionId = link.href.replace('#', '');
                 const isActive = activeSection === sectionId;
@@ -156,7 +156,7 @@ const Navbar: React.FC = () => {
                     key={link.href}
                     href={link.href}
                     onClick={() => setMobileOpen(false)}
-                    className={`text-sm uppercase tracking-[0.28em] py-2 border-b border-[#BA2F2F]/20 dark:border-neutral-900 ${isActive
+                    className={`text-xs sm:text-sm uppercase tracking-[0.22em] sm:tracking-[0.28em] py-1.5 sm:py-2 border-b border-[#BA2F2F]/20 dark:border-neutral-900 ${isActive
                         ? 'text-[#BA2F2F] dark:text-white font-semibold'
                         : 'text-[#040101]/70 dark:text-neutral-400'
                       }`}

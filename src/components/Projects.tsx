@@ -1030,9 +1030,42 @@ const ProjectCard: React.FC<{
   onOpenCaseStudy: () => void;
 }> = ({ project, index, onOpenCaseStudy }) => {
   const hasExtendedCaseStudy = Boolean(project.screenshots?.length || project.detailedOverview);
+  const previewImage = project.heroImage || project.screenshots?.[0]?.src;
 
   return (
-    <div className="border border-[#BA2F2F] dark:border-neutral-800 bg-[#FEFDFD] dark:bg-black flex flex-col justify-between hover:border-[#BA2F2F] dark:hover:border-neutral-500 transition-all duration-300 group">
+    <>
+    <article className="md:hidden grid grid-cols-[5.5rem_minmax(0,1fr)] gap-3 border border-[#BA2F2F] dark:border-neutral-800 bg-[#FEFDFD] dark:bg-black p-3">
+      {previewImage ? (
+        <img
+          src={previewImage}
+          alt=""
+          className="w-[5.5rem] h-[5.5rem] object-cover border border-[#BA2F2F]/30 dark:border-neutral-800"
+          loading="lazy"
+        />
+      ) : (
+        <div className="w-[5.5rem] h-[5.5rem] flex items-center justify-center bg-[#BA2F2F]/5 dark:bg-neutral-950 border border-[#BA2F2F]/30 dark:border-neutral-800">
+          <Layers size={20} className="text-[#BA2F2F] dark:text-neutral-500" />
+        </div>
+      )}
+      <div className="min-w-0 flex flex-col items-start justify-center">
+        <h3 className="w-full font-heading text-sm font-semibold tracking-tight text-[#040101] dark:text-white truncate">
+          {project.title}
+        </h3>
+        <p className="w-full text-[10px] text-[#040101]/70 dark:text-neutral-400 truncate mb-2">
+          {project.tagline}
+        </p>
+        <button
+          type="button"
+          onClick={onOpenCaseStudy}
+          className="inline-flex items-center gap-1.5 bg-[#BA2F2F] text-white px-2.5 py-1.5 text-[9px] font-semibold uppercase tracking-wider"
+        >
+          <Sparkles size={11} />
+          Details &amp; Visuals
+        </button>
+      </div>
+    </article>
+
+    <div className="hidden md:flex border border-[#BA2F2F] dark:border-neutral-800 bg-[#FEFDFD] dark:bg-black flex-col justify-between hover:border-[#BA2F2F] dark:hover:border-neutral-500 transition-all duration-300 group">
       <div>
         {/* Optional Hero Visual Header for projects with screenshots */}
         {project.heroImage && (
@@ -1175,6 +1208,7 @@ const ProjectCard: React.FC<{
         </div>
       </div>
     </div>
+    </>
   );
 };
 

@@ -164,8 +164,6 @@ const BinaryPortrait: React.FC<BinaryPortraitProps> = ({
         const dpr = window.devicePixelRatio || 1;
         canvas.width = canvasW * dpr;
         canvas.height = canvasH * dpr;
-        canvas.style.width = `${canvasW}px`;
-        canvas.style.height = `${canvasH}px`;
         const ctx = canvas.getContext('2d');
         if (ctx) {
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -225,8 +223,6 @@ const BinaryPortrait: React.FC<BinaryPortraitProps> = ({
         const dpr = window.devicePixelRatio || 1;
         canvas.width = canvasW * dpr;
         canvas.height = canvasH * dpr;
-        canvas.style.width = `${canvasW}px`;
-        canvas.style.height = `${canvasH}px`;
         const ctx = canvas.getContext('2d');
         if (ctx) {
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -318,14 +314,14 @@ const BinaryPortrait: React.FC<BinaryPortraitProps> = ({
   }, [isDark, loaded, invertSubject]);
 
   return (
-    <div className={`relative w-full ${className}`}>
+    <div className={`relative w-full max-w-[13rem] aspect-square mx-auto md:max-w-none md:aspect-auto md:mx-0 ${className}`}>
       {/* High-Definition Museum Gallery Container with Red/Dark borders */}
-      <div className="relative border border-[#BA2F2F] dark:border-neutral-800 bg-[#FEFDFD] dark:bg-black p-2 sm:p-3 shadow-sm transition-colors">
+      <div className="relative h-full border border-[#BA2F2F] dark:border-neutral-800 bg-[#FEFDFD] dark:bg-black p-2 sm:p-3 shadow-sm transition-colors md:h-auto">
         {/* High-Definition Canvas (wider, responsive) */}
-        <div className="overflow-x-auto flex justify-center">
+        <div className="h-full overflow-hidden flex justify-center md:h-auto md:overflow-x-auto">
           <canvas
             ref={canvasRef}
-            className="max-w-full h-auto block mx-auto"
+            className="w-full h-full object-cover block mx-auto md:w-full md:h-auto md:object-contain"
           />
         </div>
 

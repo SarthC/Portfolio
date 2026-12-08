@@ -62,7 +62,7 @@ const Contact: React.FC = () => {
             <span className="text-[10px] uppercase tracking-[0.28em] text-[#BA2F2F] dark:text-neutral-400 mb-3 block font-semibold">
               PRIMARY COMMUNICATION CHANNEL
             </span>
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
               <a
                 href={`mailto:${EMAIL}`}
                 className="font-heading text-2xl sm:text-3xl md:text-4xl font-semibold tracking-[-0.04em] text-[#040101] dark:text-white hover:text-[#BA2F2F] dark:hover:text-neutral-300 transition-colors hover:underline underline-offset-8"
@@ -71,7 +71,7 @@ const Contact: React.FC = () => {
               </a>
               <button
                 onClick={handleCopyEmail}
-                className="inline-flex items-center gap-2 border border-[#BA2F2F] dark:border-white px-4 py-2.5 rounded-full text-xs font-semibold uppercase tracking-[0.16em] text-[#BA2F2F] dark:text-white hover:bg-[#BA2F2F] hover:text-[#FEFDFD] dark:hover:bg-white dark:hover:text-black transition-all self-start sm:self-auto"
+                className="inline-flex items-center gap-2 border border-[#BA2F2F] dark:border-white px-4 py-2.5 rounded-full text-xs font-semibold uppercase tracking-[0.16em] text-[#BA2F2F] dark:text-white hover:bg-[#BA2F2F] hover:text-[#FEFDFD] dark:hover:bg-white dark:hover:text-black transition-all self-start md:self-auto"
               >
                 {copied ? <Check size={12} /> : <Copy size={12} />}
                 {copied ? 'Copied to Clipboard' : 'Copy Address'}

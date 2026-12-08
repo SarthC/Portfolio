@@ -237,3 +237,65 @@ html:not(.dark) .text-black {
     visibility: hidden;
   }
 }
+
+@media (max-width: 639px) {
+  .section-padding {
+    padding-block: 3rem;
+  }
+
+  .section-container {
+    padding-inline: 1rem;
+  }
+
+  .section-eyebrow {
+    font-size: 0.625rem;
+    letter-spacing: 0.24em;
+  }
+
+  .section-title {
+    font-size: clamp(1.75rem, 7vw, 2.25rem);
+    line-height: 1.08;
+  }
+
+  .section-subtitle {
+    font-size: 0.875rem;
+  }
+
+  .btn-primary,
+  .btn-outline {
+    padding: 0.625rem 1rem;
+    font-size: 0.625rem;
+    letter-spacing: 0.12em;
+  }
+
+  .section-container .p-6,
+  .section-container .p-8 {
+    padding: 1rem;
+  }
+
+  .section-container .p-12 {
+    padding: 1.25rem;
+  }
+
+  .section-container h3.text-2xl {
+    font-size: 1.25rem;
+  }
+
+  .section-container h3.text-lg,
+  .section-container h4.text-lg {
+    font-size: 1rem;
+  }
+
+  .lucide {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+
+  #contact a[href^='mailto:'] {
+    overflow-wrap: anywhere;
+  }
+
+  footer {
+    padding-block: 2.5rem;
+  }
+}
