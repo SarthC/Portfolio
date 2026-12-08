@@ -224,7 +224,7 @@ html:not(.dark) .text-black {
   content: '▌';
   display: inline-block;
   margin-left: 2px;
-  color: #BA2F2F;
+  color: #b72727;
   animation: blinkCursor 0.6s steps(2, start) infinite;
 }
 
@@ -240,6 +240,8 @@ html:not(.dark) .text-black {
 
 @media (max-width: 639px) {
   .binary-portrait-canvas {
+    width: 100% !important;
+    height: auto !important;
     transform: scaleY(1.06);
     transform-origin: center;
   }

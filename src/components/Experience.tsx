@@ -20,6 +20,11 @@ const Experience: React.FC = () => {
     title: string;
     organization: string;
   } | null>(null);
+  const timelineExperiences = [...(experiences as ExperienceItem[])].sort((a, b) => {
+    const startA = Date.parse(a.period.split('–')[0].trim());
+    const startB = Date.parse(b.period.split('–')[0].trim());
+    return startA - startB;
+  });
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -55,67 +60,50 @@ const Experience: React.FC = () => {
           </p>
         </div>
 
-        {/* Compact Experience Rows */}
-        <div className="divide-y divide-[#BA2F2F]/25 dark:divide-neutral-800 border border-[#BA2F2F] dark:border-neutral-800 bg-[#FEFDFD] dark:bg-black">
-          {(experiences as ExperienceItem[]).map((exp, idx) => (
-            <div
+        <ol className="relative space-y-4 md:space-y-8 before:absolute before:inset-y-2 before:left-[7px] before:w-px before:bg-[#BA2F2F]/55 md:before:left-1/2 md:before:-translate-x-1/2">
+          {timelineExperiences.map((exp, idx) => (
+            <li
               key={exp.id}
-              className="p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 hover:bg-[#BA2F2F]/[0.03] dark:hover:bg-neutral-950 transition-colors"
+              className="relative pl-7 md:grid md:grid-cols-[1fr_2.5rem_1fr] md:items-center md:gap-4 md:pl-0"
             >
-              {/* Left: Company Name, Intern Position, Internship Duration */}
-              <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6 flex-1 min-w-0">
-                <span className="text-xs font-mono font-bold text-[#BA2F2F] dark:text-neutral-500 flex-shrink-0">
-                  #{String(idx + 1).padStart(2, '0')}
-                </span>
-
-                <div className="min-w-0 flex-1 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-4 items-start md:items-center">
-                  {/* Company Name */}
-                  <div className="md:col-span-4">
-                    <span className="block text-[10px] uppercase tracking-[0.2em] text-[#BA2F2F]/80 dark:text-neutral-500 font-semibold mb-0.5 md:hidden">
-                      Company
+              <span className="absolute left-0 top-4 z-10 w-4 h-4 rounded-full border-[3px] border-[#BA2F2F] bg-[#FEFDFD] dark:bg-black md:static md:col-start-2 md:row-start-1 md:mx-auto" />
+              <article
+                className={`border border-[#BA2F2F] dark:border-neutral-800 bg-[#FEFDFD] dark:bg-black p-3 sm:p-4 md:p-5 ${
+                  idx % 2 === 0 ? 'md:col-start-1 md:row-start-1 md:text-right' : 'md:col-start-3 md:row-start-1'
+                }`}
+              >
+                <div className={`flex flex-wrap items-center gap-x-2 gap-y-1 mb-1 ${idx % 2 === 0 ? 'md:justify-end' : ''}`}>
+                  <span className="inline-flex items-center gap-1 text-[9px] sm:text-[10px] uppercase tracking-wider text-[#BA2F2F] dark:text-neutral-400 font-semibold">
+                    <Calendar size={11} />
+                    {exp.period}
+                  </span>
+                  {exp.badge && (
+                    <span className="border border-[#BA2F2F]/40 dark:border-neutral-700 px-1.5 py-0.5 text-[8px] uppercase tracking-wider text-[#BA2F2F] dark:text-neutral-400">
+                      {exp.badge}
                     </span>
-                    <p className="text-sm sm:text-base font-bold uppercase tracking-[0.1em] text-[#BA2F2F] dark:text-white truncate">
-                      {exp.organization}
-                    </p>
-                  </div>
-
-                  {/* Intern Position */}
-                  <div className="md:col-span-5">
-                    <span className="block text-[10px] uppercase tracking-[0.2em] text-[#BA2F2F]/80 dark:text-neutral-500 font-semibold mb-0.5 md:hidden">
-                      Position
-                    </span>
-                    <h3 className="font-heading text-lg sm:text-xl font-semibold tracking-[-0.02em] text-[#040101] dark:text-neutral-100">
-                      {exp.role}
-                    </h3>
-                  </div>
-
-                  {/* Internship Duration */}
-                  <div className="md:col-span-3">
-                    <span className="block text-[10px] uppercase tracking-[0.2em] text-[#BA2F2F]/80 dark:text-neutral-500 font-semibold mb-0.5 md:hidden">
-                      Duration
-                    </span>
-                    <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.12em] text-[#040101]/80 dark:text-neutral-400 font-semibold">
-                      <Calendar size={13} className="text-[#BA2F2F] dark:text-neutral-400 flex-shrink-0" />
-                      <span>{exp.period}</span>
-                    </div>
-                  </div>
+                  )}
                 </div>
-              </div>
-
-              {/* Right: View Details & Certificate Button */}
-              <div className="flex-shrink-0 pt-2 lg:pt-0">
+                <p className="text-[9px] sm:text-[10px] uppercase tracking-[0.12em] font-semibold text-[#BA2F2F] dark:text-neutral-400 truncate">
+                  {exp.organization}
+                </p>
+                <h3 className="font-heading text-sm sm:text-base font-semibold leading-snug text-[#040101] dark:text-white line-clamp-1">
+                  {exp.role}
+                </h3>
+                <p className="mt-1 text-[10px] text-[#040101]/65 dark:text-neutral-500 line-clamp-1">
+                  {exp.detailedOverview}
+                </p>
                 <button
                   type="button"
                   onClick={() => setSelectedExp(exp)}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#BA2F2F] text-[#FEFDFD] dark:bg-white dark:text-black text-[11px] font-bold uppercase tracking-[0.14em] hover:bg-[#040101] dark:hover:bg-neutral-200 transition-colors cursor-pointer"
+                  className="mt-2 inline-flex items-center gap-1.5 border border-[#BA2F2F] dark:border-neutral-700 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-wider text-[#BA2F2F] dark:text-white hover:bg-[#BA2F2F] hover:text-white transition-colors"
                 >
-                  <FileText size={14} />
-                  <span>View Details &amp; Certificate</span>
+                  <FileText size={11} />
+                  Details &amp; Certificate
                 </button>
-              </div>
-            </div>
+              </article>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
 
       {/* In-Depth Internship Details & Certificate Modal */}

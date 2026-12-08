@@ -60,10 +60,30 @@ const Certifications: React.FC = () => {
         {/* Certifications Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {filteredCerts.map((cert, idx) => (
-            <div
-              key={cert.id}
-              className="border border-[#BA2F2F] dark:border-neutral-800 bg-[#FEFDFD] dark:bg-black p-6 flex flex-col justify-between hover:border-[#BA2F2F] dark:hover:border-neutral-500 transition-colors"
-            >
+            <React.Fragment key={cert.id}>
+            <article className="md:hidden grid grid-cols-[2.5rem_minmax(0,1fr)_auto] items-center gap-3 border border-[#BA2F2F] dark:border-neutral-800 bg-[#FEFDFD] dark:bg-black p-3">
+              <span className="w-10 h-10 border border-[#BA2F2F]/35 dark:border-neutral-800 flex items-center justify-center text-[#BA2F2F] dark:text-neutral-300">
+                <FileText size={17} />
+              </span>
+              <div className="min-w-0">
+                <h3 className="text-[11px] font-semibold text-[#040101] dark:text-white truncate">
+                  {cert.title}
+                </h3>
+                <p className="text-[9px] uppercase tracking-wider text-[#BA2F2F] dark:text-neutral-400 truncate">
+                  {cert.issuer} · {cert.category}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedCert(cert)}
+                className="w-8 h-8 border border-[#BA2F2F] dark:border-neutral-700 flex items-center justify-center text-[#BA2F2F] dark:text-white"
+                aria-label={`Preview ${cert.title}`}
+              >
+                <Eye size={14} />
+              </button>
+            </article>
+
+            <div className="hidden md:flex border border-[#BA2F2F] dark:border-neutral-800 bg-[#FEFDFD] dark:bg-black p-6 flex-col justify-between hover:border-[#BA2F2F] dark:hover:border-neutral-500 transition-colors">
               <div>
                 {/* Header with index and issuer */}
                 <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#BA2F2F]/20 dark:border-neutral-900">
@@ -107,6 +127,7 @@ const Certifications: React.FC = () => {
                 Preview Document
               </button>
             </div>
+            </React.Fragment>
           ))}
         </div>
       </div>

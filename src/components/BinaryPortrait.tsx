@@ -318,7 +318,7 @@ const BinaryPortrait: React.FC<BinaryPortraitProps> = ({
   }, [isDark, loaded, invertSubject]);
 
   return (
-    <div className={`relative w-full ${className}`}>
+    <div className={`relative w-full max-w-[21rem] mx-auto sm:max-w-none sm:mx-0 ${className}`}>
       {/* High-Definition Museum Gallery Container with Red/Dark borders */}
       <div className="relative border border-[#BA2F2F] dark:border-neutral-800 bg-[#FEFDFD] dark:bg-black p-2 sm:p-3 shadow-sm transition-colors">
         {/* High-Definition Canvas (wider, responsive) */}
