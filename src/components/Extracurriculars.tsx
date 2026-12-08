@@ -4,9 +4,6 @@ import {
   Medal,
   Dumbbell,
   Target,
-  Telescope,
-  Music,
-  Globe,
   Footprints,
 } from 'lucide-react';
 
@@ -51,24 +48,6 @@ const clubs = [
   },
 ];
 
-const hobbies = [
-  {
-    name: 'Observational Astronomy',
-    icon: Telescope,
-    description: 'Deep-sky telescope observation, lunar terrain exploration, and planetary tracking.',
-  },
-  {
-    name: 'Guitar Performance',
-    icon: Music,
-    description: 'Acoustic and fingerstyle guitar arrangements, music theory, and composition.',
-  },
-  {
-    name: 'Linguistics & German',
-    icon: Globe,
-    description: 'Conversational German language practice, grammar, and international exchange.',
-  },
-];
-
 const Extracurriculars: React.FC = () => {
   return (
     <section id="extracurriculars" className="section-padding border-b border-[#BA2F2F] dark:border-neutral-800">
@@ -78,7 +57,7 @@ const Extracurriculars: React.FC = () => {
           <span className="section-eyebrow">INDEX 06 / LEADERSHIP &amp; PURSUITS</span>
           <h2 className="section-title mb-4">Beyond Code</h2>
           <p className="section-subtitle">
-            Inter-collegiate endurance athletics, club engineering leadership, and observational science.
+            Inter-collegiate endurance athletics and technical club engineering leadership.
           </p>
         </div>
 
@@ -184,33 +163,6 @@ const Extracurriculars: React.FC = () => {
           </div>
         </div>
 
-        {/* Personal Hobbies in 3-column Museum Layout */}
-        <div>
-          <div className="pb-3 border-b border-[#BA2F2F]/20 dark:border-neutral-800 mb-8">
-            <h3 className="text-xs uppercase tracking-[0.24em] font-semibold text-[#040101] dark:text-white text-center">
-              Personal Interests &amp; Explorations
-            </h3>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {hobbies.map((hobby) => (
-              <div
-                key={hobby.name}
-                className="border border-[#BA2F2F] dark:border-neutral-800 bg-[#FEFDFD] dark:bg-black p-6 text-center hover:border-[#BA2F2F] dark:hover:border-neutral-500 transition-colors"
-              >
-                <div className="inline-flex items-center justify-center w-12 h-12 border border-[#BA2F2F] dark:border-neutral-700 mb-4 text-[#BA2F2F] dark:text-white">
-                  <hobby.icon size={20} />
-                </div>
-                <h4 className="font-heading text-base font-semibold tracking-tight text-[#040101] dark:text-white mb-2">
-                  {hobby.name}
-                </h4>
-                <p className="text-xs text-[#040101]/75 dark:text-neutral-400 leading-relaxed">
-                  {hobby.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
       </div>
     </section>
   );

@@ -246,6 +246,12 @@ html:not(.dark) .text-black {
     transform-origin: center;
   }
 
+  #skills .skill-pill {
+    padding: 0.2rem 0.45rem;
+    font-size: 0.6rem;
+    letter-spacing: 0.06em;
+  }
+
   .section-padding {
     padding-block: 3rem;
   }
