@@ -93,21 +93,98 @@
     font-family: 'Panchang', sans-serif !important;
   }
 
-  .skill-tree-leaves {
-    @apply ml-3 mt-2 border-l border-[#BA2F2F]/35 dark:border-neutral-800;
+  .skill-tree-3d-stage {
+    @apply relative w-full overflow-hidden border border-[#BA2F2F]/40 dark:border-neutral-800;
+    height: max(600px, 75vh);
+  }
+
+  .skill-tree-loading {
+    @apply grid place-items-center border border-[#BA2F2F]/40 dark:border-neutral-800
+      text-[10px] uppercase tracking-[0.16em]
+      text-[#BA2F2F] dark:text-neutral-500;
+    height: max(600px, 75vh);
+  }
+
+  .skill-tree-3d-stage canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .skill-tree-3d-hint {
+    @apply absolute bottom-3 left-1/2 -translate-x-1/2
+      border border-[#BA2F2F]/25 dark:border-neutral-800
+      bg-[#FEFDFD]/90 dark:bg-black/80
+      px-3 py-1.5 text-center text-[9px] uppercase
+      tracking-[0.12em] text-[#040101]/70 dark:text-neutral-400;
+    transition: opacity 350ms ease, transform 350ms ease;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  .skill-tree-3d-hint.is-dismissed {
+    opacity: 0;
+    transform: translate(-50%, 0.35rem);
+  }
+
+  .skill-tree-3d-label {
+    display: inline-block;
+    border: 1px solid;
+    border-radius: 2px;
+    padding: 2px 4px;
+    font-family: 'Panchang', sans-serif;
+    font-size: 7px;
+    line-height: 1.25;
+    letter-spacing: 0.035em;
+    text-align: center;
+    white-space: nowrap;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
+  }
+
+  .skill-tree-3d-category-label {
+    max-width: 220px;
+    white-space: nowrap;
+    font-size: 8px;
+    font-weight: 600;
+  }
+
+  .skill-tree-fallback {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 p-3 sm:p-5
+      border border-[#BA2F2F]/40 dark:border-neutral-800;
+  }
+
+  .skill-tree-3d-stage .skill-tree-fallback {
+    max-height: 100%;
+    overflow-y: auto;
+    align-content: start;
+  }
+
+  .skill-tree-fallback-branch {
+    @apply border border-[#BA2F2F]/35 dark:border-neutral-800
+      bg-[#FEFDFD] dark:bg-black p-3 sm:p-4;
+  }
+
+  .skill-tree-fallback-branch h3 {
+    @apply border-b border-[#BA2F2F]/20 dark:border-neutral-800
+      pb-2 text-[10px] font-semibold uppercase tracking-[0.15em]
+      text-[#BA2F2F] dark:text-neutral-200;
+  }
+
+  .skill-tree-fallback-branch ul {
+    @apply ml-2 mt-3 border-l border-[#BA2F2F]/35 dark:border-neutral-800
+      pl-3;
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
     gap: 0.375rem;
   }
 
-  .skill-tree-leaf {
-    @apply relative ml-3 w-fit max-w-[calc(100%-0.75rem)]
-      border border-[#BA2F2F]/25 dark:border-neutral-800
-      px-2 py-1.5 text-[9px] uppercase tracking-[0.08em]
+  .skill-tree-fallback-branch li {
+    @apply relative border border-[#BA2F2F]/25 dark:border-neutral-800
+      px-2 py-1 text-[9px] uppercase tracking-[0.06em]
       text-[#040101] dark:text-neutral-300;
   }
 
-  .skill-tree-leaf::before {
+  .skill-tree-fallback-branch li::before {
     content: '';
     position: absolute;
     top: 50%;

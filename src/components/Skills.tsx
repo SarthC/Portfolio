@@ -1,9 +1,42 @@
-import React, { useState } from 'react';
+import React, { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { skillCategories } from '../data/portfolioData';
+import SkillTreeFallback from './SkillTreeFallback';
+
+const SkillTree3D = lazy(() => import('./SkillTree3D'));
 
 const Skills: React.FC = () => {
   const [activeTab, setActiveTab] = useState<string>('All');
-  const [expandedCategory, setExpandedCategory] = useState<string | null>(null);
+  const [isMobile, setIsMobile] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches,
+  );
+  const [shouldLoadTree, setShouldLoadTree] = useState(false);
+  const visualizationRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(max-width: 767px)');
+    const updateIsMobile = () => setIsMobile(mediaQuery.matches);
+
+    mediaQuery.addEventListener('change', updateIsMobile);
+    return () => mediaQuery.removeEventListener('change', updateIsMobile);
+  }, []);
+
+  useEffect(() => {
+    const element = visualizationRef.current;
+    if (isMobile || shouldLoadTree || !element) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShouldLoadTree(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '200px' },
+    );
+    observer.observe(element);
+
+    return () => observer.disconnect();
+  }, [isMobile, shouldLoadTree]);
 
   const filteredCategories =
     activeTab === 'All'
@@ -39,54 +72,22 @@ const Skills: React.FC = () => {
           ))}
         </div>
 
-        {/* Skills Category Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
-          {filteredCategories.map((category) => (
-            <div
-              key={category.name}
-              className="border border-[#BA2F2F] dark:border-neutral-800 p-3 sm:p-6 bg-[#FEFDFD] dark:bg-black"
+        <div ref={visualizationRef}>
+          {isMobile ? (
+            <SkillTreeFallback categories={filteredCategories} />
+          ) : shouldLoadTree ? (
+            <Suspense
+              fallback={
+                <div className="skill-tree-loading" role="status">
+                  Preparing interactive skill tree...
+                </div>
+              }
             >
-              {/* Category Header */}
-              <div className="flex items-center justify-between pb-2 sm:pb-4 mb-3 sm:mb-5 border-b border-[#BA2F2F]/20 dark:border-neutral-900">
-                <h3 className="text-xs uppercase tracking-[0.24em] font-semibold text-[#040101] dark:text-white">
-                  {category.name}
-                </h3>
-                <span className="text-[10px] text-[#BA2F2F] dark:text-neutral-600 font-bold">
-                  {category.skills.length} TOOLS
-                </span>
-              </div>
-
-              <ul
-                className={`skill-tree-leaves ${
-                  expandedCategory === category.name
-                    ? ''
-                    : 'max-h-12 overflow-hidden sm:max-h-none sm:overflow-visible'
-                }`}
-              >
-                {category.skills.map((skill) => (
-                  <li className="skill-tree-leaf" key={skill}>
-                    {skill}
-                  </li>
-                ))}
-              </ul>
-              {category.skills.length > 7 && (
-                <button
-                  type="button"
-                  onClick={() =>
-                    setExpandedCategory(
-                      expandedCategory === category.name ? null : category.name,
-                    )
-                  }
-                  className="mt-2 text-[9px] font-semibold uppercase tracking-wider text-[#BA2F2F] dark:text-neutral-400 sm:hidden"
-                  aria-expanded={expandedCategory === category.name}
-                >
-                  {expandedCategory === category.name
-                    ? 'Show fewer'
-                    : `Show all ${category.skills.length} tools`}
-                </button>
-              )}
-            </div>
-          ))}
+              <SkillTree3D categories={filteredCategories} />
+            </Suspense>
+          ) : (
+            <div className="skill-tree-loading">Interactive skill tree</div>
+          )}
         </div>
       </div>
     </section>
