@@ -56,23 +56,19 @@ const Skills: React.FC = () => {
                 </span>
               </div>
 
-              {/* Skill Pills */}
-              <div
-                className={`flex flex-wrap gap-1.5 sm:gap-2 ${
+              <ul
+                className={`skill-tree-leaves ${
                   expandedCategory === category.name
                     ? ''
                     : 'max-h-12 overflow-hidden sm:max-h-none sm:overflow-visible'
                 }`}
               >
                 {category.skills.map((skill) => (
-                  <span
-                    key={skill}
-                    className="skill-pill"
-                  >
+                  <li className="skill-tree-leaf" key={skill}>
                     {skill}
-                  </span>
+                  </li>
                 ))}
-              </div>
+              </ul>
               {category.skills.length > 7 && (
                 <button
                   type="button"
