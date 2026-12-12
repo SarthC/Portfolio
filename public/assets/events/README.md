@@ -7,5 +7,14 @@ Naming convention:
 - codequest-hyderabad-venue.jpg
 - flipkart-grid-dashboard.png
 - sih-farmio-presentation.jpg
-- aws-pune-summit.jpg
+- aiboomi-2026-mentor-session.jpg
+- aws-builder-center-passport.jpg
+- aws-builder-center-quiz-stage.jpg
+- aws-builder-center-learn-build-connect.jpg
+- aws-builder-center-connect-photo.jpg
+- aws-builder-center-attendee-photo.jpg
+- aws-builder-center-event-stage.jpg
+- aws-builder-center-passport-photo.jpg
+- aws-builder-center-main-stage.jpg
+- aws-builder-center-learn-build-connect-sign.jpg
 - gdg-coditas-workshop.jpg

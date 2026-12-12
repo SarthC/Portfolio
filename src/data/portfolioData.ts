@@ -621,6 +621,11 @@ export const hackathons: HackathonEvent[] = [
         imageUrl: '/assets/events/aiboomi-2026-banner.jpg',
       },
       {
+        type: 'mentorship',
+        caption: 'Discussing the project with an AIBoomi mentor',
+        imageUrl: '/assets/events/aiboomi-2026-mentor-session.jpg',
+      },
+      {
         type: 'venue',
         caption: 'Ecosystem partners at Mindtickle',
         imageUrl: '/assets/events/aiboomi-2026-partners.jpg',
@@ -651,8 +656,51 @@ export const hackathons: HackathonEvent[] = [
     location: 'Pune',
     description: 'Attended the official AWS Future Builders Connect event in Pune.',
     mediaSlots: [
-      { type: 'venue', caption: 'AWS Cloud experiential venue' },
-      { type: 'stage', caption: 'Keynote stage' },
+      {
+        type: 'event-pass',
+        caption: 'AWS Builder Center event passport',
+        imageUrl: '/assets/events/aws-builder-center-passport.jpg',
+      },
+      {
+        type: 'stage',
+        caption: 'AWS service trivia on the event stage',
+        imageUrl: '/assets/events/aws-builder-center-quiz-stage.jpg',
+      },
+      {
+        type: 'venue',
+        caption: 'Learn, Build, Connect at the Pune event',
+        imageUrl: '/assets/events/aws-builder-center-learn-build-connect.jpg',
+      },
+      {
+        type: 'attendees',
+        caption: 'Attendees at the Connect photo wall',
+        imageUrl: '/assets/events/aws-builder-center-connect-photo.jpg',
+      },
+      {
+        type: 'attendee',
+        caption: 'At the AWS Builder Center Connect photo wall',
+        imageUrl: '/assets/events/aws-builder-center-attendee-photo.jpg',
+      },
+      {
+        type: 'stage',
+        caption: 'AWS Builder Center event stage',
+        imageUrl: '/assets/events/aws-builder-center-event-stage.jpg',
+      },
+      {
+        type: 'event-pass',
+        caption: 'Event passport and AWS Builder Center photo card',
+        imageUrl: '/assets/events/aws-builder-center-passport-photo.jpg',
+      },
+      {
+        type: 'stage',
+        caption: 'AWS Builder Center on the main stage',
+        imageUrl: '/assets/events/aws-builder-center-main-stage.jpg',
+      },
+      {
+        type: 'venue',
+        caption: 'Learn, Build, Connect event signage',
+        imageUrl: '/assets/events/aws-builder-center-learn-build-connect-sign.jpg',
+      },
     ],
   },
   {
