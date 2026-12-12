@@ -17,4 +17,7 @@ Naming convention:
 - aws-builder-center-passport-photo.jpg
 - aws-builder-center-main-stage.jpg
 - aws-builder-center-learn-build-connect-sign.jpg
-- gdg-coditas-workshop.jpg
+- gdg-pune-2026-workshop-session.jpg
+- gdg-pune-2026-speaker-session.jpg
+- gdg-pune-2026-event-slide.jpg
+- gdg-pune-2026-workshop-group.png

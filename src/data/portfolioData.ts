@@ -712,8 +712,26 @@ export const hackathons: HackathonEvent[] = [
     location: 'Coditas Office, Pune',
     description: 'Participated in the Code for Communities workshop at the Coditas office.',
     mediaSlots: [
-      { type: 'venue', caption: 'Workshop coding session' },
-      { type: 'team', caption: 'Coditas office snapshots' },
+      {
+        type: 'session',
+        caption: 'Workshop presentation (Wi-Fi details obscured)',
+        imageUrl: '/assets/events/gdg-pune-2026-workshop-session.jpg',
+      },
+      {
+        type: 'speaker',
+        caption: 'Code for Communities speaker session',
+        imageUrl: '/assets/events/gdg-pune-2026-speaker-session.jpg',
+      },
+      {
+        type: 'venue',
+        caption: 'Google Code for Communities workshop event slide',
+        imageUrl: '/assets/events/gdg-pune-2026-event-slide.jpg',
+      },
+      {
+        type: 'group',
+        caption: 'Code for Communities participants and organizers',
+        imageUrl: '/assets/events/gdg-pune-2026-workshop-group.png',
+      },
     ],
   },
 ];
