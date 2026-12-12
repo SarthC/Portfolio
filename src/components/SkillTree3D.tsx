@@ -165,16 +165,21 @@ function SkillTreeScene({
     }
   });
 
-  const activeCategory = hovered?.category ?? selectedCategory;
+  const activeCategory = selectedCategory ?? hovered?.category;
   const rootColor = theme === 'dark' ? '#ff6861' : '#ba2f2f';
   const handleHover = (category: string, skill?: string) => {
     setHovered({ category, skill });
-    if (selectedCategory && selectedCategory !== category) {
-      setSelectedCategory(null);
-    }
-    onInteract();
   };
   const focusBranch = (branch: BranchLayout) => {
+    if (selectedCategory === branch.category.name) {
+      setSelectedCategory(null);
+      setHovered(null);
+      focusTarget.current = null;
+      setIsFocusing(false);
+      onInteract();
+      return;
+    }
+
     const target = branch.anchor.clone();
     const cameraPosition = branch.anchor
       .clone()
@@ -265,8 +270,7 @@ function SkillTreeScene({
             </Billboard>
             {branch.leaves.map((leaf) => {
               const isLeafActive = isBranchActive && hovered?.skill === leaf.name;
-                const isLeafLabelVisible =
-                  isLeafActive || selectedCategory === branch.category.name;
+                const isLeafLabelVisible = activeCategory === branch.category.name;
               return (
                 <group key={leaf.name}>
                   <Line
@@ -370,7 +374,7 @@ export default function SkillTree3D({ categories }: SkillTree3DProps) {
         <p className={`skill-tree-3d-hint${hasInteracted ? ' is-dismissed' : ''}`}>
           Drag to spin{' '}
           <span aria-hidden="true">·</span>
-          {' '}Click a branch to reveal its skills
+          {' '}Hover to reveal skills · Click to pin, click again to resume
         </p>
       </div>
     </>
