@@ -59,6 +59,9 @@ export interface CertificateItem {
   issuer: string;
   category: string;
   skills: string[];
+  imageUrl?: string;
+  issueDate?: string;
+  verifyUrl?: string;
 }
 
 export interface SkillCategory {
@@ -741,10 +744,23 @@ export const hackathons: HackathonEvent[] = [
 export const certifications: CertificateItem[] = [
   {
     id: 'ibm-ml-python',
-    title: 'Machine Learning with Python',
+    title: 'Machine Learning with Python: Build Real-World ML Models',
     issuer: 'IBM',
     category: 'Machine Learning',
     skills: ['Python', 'Scikit-Learn', 'ML Algorithms'],
+    imageUrl: '/assets/certificates/ibm-ml-python.png',
+    issueDate: 'Feb 25, 2026',
+    verifyUrl: 'https://coursera.org/verify/3H05WX0N56GA',
+  },
+  {
+    id: 'ibm-oop-java',
+    title: 'Object Oriented Programming in Java',
+    issuer: 'IBM',
+    category: 'Software Engineering',
+    skills: ['Java', 'OOP', 'Software Design'],
+    imageUrl: '/assets/certificates/ibm-oop-java.png',
+    issueDate: 'Mar 6, 2026',
+    verifyUrl: 'https://coursera.org/verify/E3UAE2R3KWKA',
   },
   {
     id: 'ibm-react',
@@ -755,10 +771,13 @@ export const certifications: CertificateItem[] = [
   },
   {
     id: 'google-networking',
-    title: 'Computer Networking',
+    title: 'The Bits and Bytes of Computer Networking',
     issuer: 'Google',
     category: 'Networking',
     skills: ['TCP/IP', 'DNS', 'Network Security'],
+    imageUrl: '/assets/certificates/google-networking.png',
+    issueDate: 'Mar 6, 2026',
+    verifyUrl: 'https://coursera.org/verify/1YLU4D3AFIGI',
   },
   {
     id: 'cisco-networking-basics',
@@ -787,13 +806,19 @@ export const certifications: CertificateItem[] = [
     issuer: 'Johns Hopkins University',
     category: 'Software Engineering',
     skills: ['HTML', 'CSS', 'JavaScript'],
+    imageUrl: '/assets/certificates/jhu-webdev.png',
+    issueDate: 'Mar 6, 2026',
+    verifyUrl: 'https://coursera.org/verify/SF4SN8GH65K5',
   },
   {
     id: 'linguaskill-b2',
     title: 'Linguaskill General English Proficiency Certificate (B2 CEFR)',
     issuer: 'Cambridge / Linguaskill',
     category: 'Language & Soft Skills',
-    skills: ['English Proficiency', 'B2 CEFR'],
+    skills: ['English Proficiency', 'B2 CEFR', 'Reading C1+'],
+    imageUrl: '/assets/certificates/linguaskill-b2.png',
+    issueDate: '29 April 2025',
+    verifyUrl: 'https://results.linguaskill.com',
   },
 ];
 
