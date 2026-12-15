@@ -737,6 +737,75 @@ export const hackathons: HackathonEvent[] = [
       },
     ],
   },
+  {
+    id: 'adobe-university-hackathon-2026',
+    name: 'Adobe University Hackathon',
+    date: '9 Aug 2026',
+    achievement: 'Participant',
+    badgeColor: 'rose',
+    location: 'Online (Unstop — Adobe)',
+    description:
+      'Participated in the Adobe University Hackathon organised by Adobe via Unstop on 9th August 2026.',
+    mediaSlots: [
+      {
+        type: 'certificate',
+        caption: 'Adobe University Hackathon Certificate of Participation',
+        imageUrl: '/assets/events/adobe-university-hackathon-2026.jpg',
+      },
+    ],
+  },
+  {
+    id: 'insomnia-26',
+    name: "Insomnia'26 (IIT Roorkee)",
+    date: '2026',
+    achievement: 'Participant',
+    badgeColor: 'indigo',
+    location: 'Online (Unstop — IIT Roorkee)',
+    description:
+      "Participated as Team Triquetras in Insomnia'26, organised by the Indian Institute of Technology (IIT), Roorkee.",
+    teamName: 'Team Triquetras',
+    mediaSlots: [
+      {
+        type: 'certificate',
+        caption: "Insomnia'26 IIT Roorkee Certificate of Participation",
+        imageUrl: '/assets/events/insomnia-26-iit-roorkee.jpg',
+      },
+    ],
+  },
+  {
+    id: 'mit-adt-ai-grand-challenge-2026',
+    name: 'MIT-ADT AI Grand Challenge 2026',
+    date: '2026',
+    achievement: 'Participant',
+    badgeColor: 'blue',
+    location: 'MIT ADT University, Pune',
+    description:
+      'Participated in the MIT-ADT AI Grand Challenge 2026 organised by MIT Art, Design & Technology University, Pune.',
+    mediaSlots: [
+      {
+        type: 'certificate',
+        caption: 'MIT-ADT AI Grand Challenge 2026 Certificate',
+        imageUrl: '/assets/events/mit-adt-ai-grand-challenge-2026.jpg',
+      },
+    ],
+  },
+  {
+    id: 'whycode-4u-hackathon',
+    name: 'WhyCode.4u Hackathon',
+    date: '2026',
+    achievement: 'Participant',
+    badgeColor: 'purple',
+    location: 'Online (Unstop — Why Code)',
+    description:
+      'Participated in the WhyCode.4u Hackathon organised by Why Code via Unstop.',
+    mediaSlots: [
+      {
+        type: 'certificate',
+        caption: 'WhyCode.4u Hackathon Certificate of Participation',
+        imageUrl: '/assets/events/whycode-4u-hackathon.jpg',
+      },
+    ],
+  },
 ];
 
 // ─── Certifications ──────────────────────────────────────────────
