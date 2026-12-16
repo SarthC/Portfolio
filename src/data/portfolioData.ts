@@ -834,13 +834,6 @@ export const certifications: CertificateItem[] = [
     verifyUrl: 'https://coursera.org/verify/E3UAE2R3KWKA',
   },
   {
-    id: 'ibm-react',
-    title: 'Front-End Development using React',
-    issuer: 'IBM',
-    category: 'Software Engineering',
-    skills: ['React', 'JavaScript', 'UI/UX'],
-  },
-  {
     id: 'google-networking',
     title: 'The Bits and Bytes of Computer Networking',
     issuer: 'Google',
@@ -904,13 +897,6 @@ export const certifications: CertificateItem[] = [
     pdfUrl: '/assets/certificates/cisco-apply-ai-analyze-customer-reviews.pdf',
     issueDate: 'Jun 9, 2026',
     credentialId: '27176631-62e2-4fbe-91a4-1fbfa997b4e2',
-  },
-  {
-    id: 'ibm-rag',
-    title: 'Introduction to Retrieval Augmented Generation (RAG)',
-    issuer: 'IBM SkillsBuild',
-    category: 'Machine Learning',
-    skills: ['RAG', 'LLMs', 'Vector Databases'],
   },
   {
     id: 'jhu-webdev',
