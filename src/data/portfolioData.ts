@@ -60,7 +60,9 @@ export interface CertificateItem {
   category: string;
   skills: string[];
   imageUrl?: string;
+  pdfUrl?: string;
   issueDate?: string;
+  credentialId?: string;
   verifyUrl?: string;
 }
 
@@ -854,13 +856,54 @@ export const certifications: CertificateItem[] = [
     issuer: 'Cisco',
     category: 'Networking',
     skills: ['Network Fundamentals', 'Routing', 'Switching'],
+    imageUrl: '/assets/certificates/cisco-networking-basics.jpg',
+    pdfUrl: '/assets/certificates/cisco-networking-basics.pdf',
+    issueDate: 'Apr 24, 2026',
+    credentialId: '14b192d0-f9e5-4ff1-bfc0-68b19b2e1c04',
   },
   {
-    id: 'cisco-ai-analytics',
-    title: 'Modern AI & Data Analytics Essentials',
+    id: 'cisco-operating-systems-basics',
+    title: 'Operating Systems Basics',
+    issuer: 'Cisco',
+    category: 'Operating Systems',
+    skills: ['Operating Systems', 'Linux', 'System Fundamentals'],
+    imageUrl: '/assets/certificates/cisco-operating-systems-basics.jpg',
+    pdfUrl: '/assets/certificates/cisco-operating-systems-basics.pdf',
+    issueDate: 'Apr 23, 2026',
+    credentialId: '4b8356f2-5cb8-442b-b32b-d8adf481efb1',
+  },
+  {
+    id: 'cisco-introduction-to-modern-ai',
+    title: 'Introduction to Modern AI',
     issuer: 'Cisco',
     category: 'Machine Learning',
-    skills: ['AI Fundamentals', 'Data Analytics', 'ML Concepts'],
+    skills: ['AI Fundamentals', 'Machine Learning', 'Modern AI'],
+    imageUrl: '/assets/certificates/cisco-introduction-to-modern-ai.jpg',
+    pdfUrl: '/assets/certificates/cisco-introduction-to-modern-ai.pdf',
+    issueDate: 'Jun 9, 2026',
+    credentialId: 'b6e7da93-52a3-4044-b5f8-773ceee45ef2',
+  },
+  {
+    id: 'cisco-data-analytics-essentials',
+    title: 'Data Analytics Essentials',
+    issuer: 'Cisco',
+    category: 'Data Analytics',
+    skills: ['Data Analytics', 'Data Interpretation', 'Analytics Fundamentals'],
+    imageUrl: '/assets/certificates/cisco-data-analytics-essentials.jpg',
+    pdfUrl: '/assets/certificates/cisco-data-analytics-essentials.pdf',
+    issueDate: 'Jun 10, 2026',
+    credentialId: '224d9a74-2aa7-4adf-9f10-07fc630c6bc4',
+  },
+  {
+    id: 'cisco-apply-ai-analyze-customer-reviews',
+    title: 'Apply AI: Analyze Customer Reviews',
+    issuer: 'Cisco',
+    category: 'Artificial Intelligence',
+    skills: ['Applied AI', 'Customer Reviews', 'Sentiment Analysis'],
+    imageUrl: '/assets/certificates/cisco-apply-ai-analyze-customer-reviews.jpg',
+    pdfUrl: '/assets/certificates/cisco-apply-ai-analyze-customer-reviews.pdf',
+    issueDate: 'Jun 9, 2026',
+    credentialId: '27176631-62e2-4fbe-91a4-1fbfa997b4e2',
   },
   {
     id: 'ibm-rag',

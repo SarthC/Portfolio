@@ -152,6 +152,11 @@ const Certifications: React.FC = () => {
                 Issued by {selectedCert.issuer}
                 {selectedCert.issueDate ? ` • ${selectedCert.issueDate}` : ''}
               </p>
+              {selectedCert.credentialId && (
+                <p className="text-xs text-[#040101]/70 dark:text-neutral-500 mt-2">
+                  Credential ID: {selectedCert.credentialId}
+                </p>
+              )}
             </div>
 
             {selectedCert.verifyUrl && (
