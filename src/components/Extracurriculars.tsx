@@ -70,6 +70,17 @@ const crossCountry2025Photos = [
   },
 ];
 
+const crossCountry2024Photos = [
+  {
+    src: '/assets/athletics/cross-country-2024-25-team.jpg',
+    caption: 'Cross Country team — 2024-25',
+  },
+  {
+    src: '/assets/athletics/cross-country-2024-25-awards.jpg',
+    caption: 'Awards ceremony — 2024-25',
+  },
+];
+
 const clubs = [
   {
     name: 'GeeksforGeeks MIT ADT Chapter',
@@ -101,9 +112,15 @@ const clubs = [
 
 const Extracurriculars: React.FC = () => {
   const [selectedPhotoIndex, setSelectedPhotoIndex] = useState<number | null>(null);
-  const [activeCrossCountryYear, setActiveCrossCountryYear] = useState<'2025-26' | '2026-27'>('2026-27');
+  const [activeCrossCountryYear, setActiveCrossCountryYear] = useState<
+    '2024-25' | '2025-26' | '2026-27'
+  >('2026-27');
   const activeCrossCountryPhotos =
-    activeCrossCountryYear === '2025-26' ? crossCountry2025Photos : crossCountryPhotos;
+    activeCrossCountryYear === '2024-25'
+      ? crossCountry2024Photos
+      : activeCrossCountryYear === '2025-26'
+        ? crossCountry2025Photos
+        : crossCountryPhotos;
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -189,7 +206,7 @@ const Extracurriculars: React.FC = () => {
                     Cross Country Photos
                   </h5>
                   <div className="flex gap-1.5">
-                    {(['2025-26', '2026-27'] as const).map((year) => (
+                    {(['2024-25', '2025-26', '2026-27'] as const).map((year) => (
                       <button
                         key={year}
                         type="button"
