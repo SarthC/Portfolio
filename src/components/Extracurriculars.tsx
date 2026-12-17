@@ -1,10 +1,15 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Trophy,
   Medal,
   Dumbbell,
   Target,
   Footprints,
+  ChevronLeft,
+  ChevronRight,
+  Images,
+  X,
+  ZoomIn,
 } from 'lucide-react';
 
 const medals = [
@@ -17,6 +22,21 @@ const trainingSports = [
   { name: 'Long-distance Running & Endurance', icon: Footprints },
   { name: 'Football (Tactical & Competitive)', icon: Target },
   { name: 'Boxing & Conditioning', icon: Dumbbell },
+];
+
+const crossCountryPhotos = [
+  {
+    src: '/assets/athletics/cross-country-2026-27-group.jpg',
+    caption: 'Cross Country team — 2026-27',
+  },
+  {
+    src: '/assets/athletics/cross-country-2026-27-medalist.jpg',
+    caption: 'Silver medalist — 2026-27',
+  },
+  {
+    src: '/assets/athletics/cross-country-2026-27-certificate.jpg',
+    caption: 'Championship certificate',
+  },
 ];
 
 const clubs = [
@@ -49,6 +69,33 @@ const clubs = [
 ];
 
 const Extracurriculars: React.FC = () => {
+  const [selectedPhotoIndex, setSelectedPhotoIndex] = useState<number | null>(null);
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (selectedPhotoIndex === null) return;
+      if (event.key === 'Escape') setSelectedPhotoIndex(null);
+      if (event.key === 'ArrowRight') {
+        setSelectedPhotoIndex((selectedPhotoIndex + 1) % crossCountryPhotos.length);
+      }
+      if (event.key === 'ArrowLeft') {
+        setSelectedPhotoIndex(
+          (selectedPhotoIndex - 1 + crossCountryPhotos.length) % crossCountryPhotos.length
+        );
+      }
+    };
+
+    if (selectedPhotoIndex !== null) {
+      document.addEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = 'hidden';
+    }
+
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = '';
+    };
+  }, [selectedPhotoIndex]);
+
   return (
     <section id="extracurriculars" className="section-padding border-b border-[#BA2F2F] dark:border-neutral-800">
       <div className="section-container">
@@ -99,6 +146,42 @@ const Extracurriculars: React.FC = () => {
                     </span>
                   </div>
                 ))}
+              </div>
+
+              <div className="mt-5 pt-5 border-t border-[#BA2F2F]/20 dark:border-neutral-800">
+                <div className="flex items-center justify-between mb-3">
+                  <h5 className="text-[10px] uppercase tracking-[0.18em] font-bold text-[#040101] dark:text-white flex items-center gap-2">
+                    <Images size={13} className="text-[#BA2F2F]" />
+                    2026-27 Photos
+                  </h5>
+                  <span className="text-[9px] uppercase tracking-[0.12em] text-[#BA2F2F] dark:text-neutral-500">
+                    3 Photos
+                  </span>
+                </div>
+                <div className="grid grid-cols-3 gap-2">
+                  {crossCountryPhotos.map((photo, photoIndex) => (
+                    <button
+                      key={photo.src}
+                      type="button"
+                      onClick={() => setSelectedPhotoIndex(photoIndex)}
+                      className="group relative aspect-[4/3] overflow-hidden border border-[#BA2F2F]/30 dark:border-neutral-700 bg-black text-left"
+                      aria-label={`View ${photo.caption}`}
+                    >
+                      <img
+                        src={photo.src}
+                        alt={photo.caption}
+                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                        loading="lazy"
+                      />
+                      <span className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors flex items-center justify-center">
+                        <ZoomIn
+                          size={18}
+                          className="text-white opacity-0 group-hover:opacity-100 transition-opacity drop-shadow"
+                        />
+                      </span>
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
 
@@ -164,6 +247,74 @@ const Extracurriculars: React.FC = () => {
         </div>
 
       </div>
+
+      {selectedPhotoIndex !== null && (
+        <div
+          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 animate-fade-in"
+          onClick={() => setSelectedPhotoIndex(null)}
+        >
+          <div
+            className="w-full max-w-5xl max-h-[92vh] overflow-hidden border border-[#BA2F2F] dark:border-neutral-700 bg-[#FEFDFD] dark:bg-black shadow-2xl"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="flex items-center justify-between gap-4 p-4 border-b border-[#BA2F2F]/25 dark:border-neutral-800">
+              <div className="min-w-0">
+                <span className="block text-[9px] uppercase tracking-[0.18em] text-[#BA2F2F] dark:text-neutral-500 mb-1">
+                  PHOTO {selectedPhotoIndex + 1} / {crossCountryPhotos.length}
+                </span>
+                <h3 className="truncate text-sm sm:text-base font-heading font-semibold text-[#040101] dark:text-white">
+                  {crossCountryPhotos[selectedPhotoIndex].caption}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedPhotoIndex(null)}
+                className="w-8 h-8 flex-shrink-0 border border-[#BA2F2F] dark:border-neutral-700 flex items-center justify-center text-[#BA2F2F] dark:text-white hover:bg-[#BA2F2F] hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors"
+                aria-label="Close photo"
+              >
+                <X size={15} />
+              </button>
+            </div>
+
+            <div className="relative bg-black flex items-center justify-center min-h-[300px] max-h-[78vh]">
+              <img
+                src={crossCountryPhotos[selectedPhotoIndex].src}
+                alt={crossCountryPhotos[selectedPhotoIndex].caption}
+                className="w-full max-h-[78vh] object-contain"
+              />
+              {crossCountryPhotos.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setSelectedPhotoIndex(
+                        (selectedPhotoIndex - 1 + crossCountryPhotos.length) %
+                          crossCountryPhotos.length
+                      )
+                    }
+                    className="absolute left-3 w-9 h-9 border border-white/50 bg-black/50 text-white flex items-center justify-center hover:bg-[#BA2F2F] transition-colors"
+                    aria-label="Previous photo"
+                  >
+                    <ChevronLeft size={18} />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setSelectedPhotoIndex(
+                        (selectedPhotoIndex + 1) % crossCountryPhotos.length
+                      )
+                    }
+                    className="absolute right-3 w-9 h-9 border border-white/50 bg-black/50 text-white flex items-center justify-center hover:bg-[#BA2F2F] transition-colors"
+                    aria-label="Next photo"
+                  >
+                    <ChevronRight size={18} />
+                  </button>
+                </>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 };
