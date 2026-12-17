@@ -39,6 +39,37 @@ const crossCountryPhotos = [
   },
 ];
 
+const crossCountry2025Photos = [
+  {
+    src: '/assets/athletics/cross-country-2025-26-team.jpg',
+    caption: 'Cross Country team — 2025-26',
+  },
+  {
+    src: '/assets/athletics/cross-country-2025-26-certificate.jpg',
+    caption: 'Certificate of Merit — 2025-26',
+  },
+  {
+    src: '/assets/athletics/cross-country-2025-26-medalist.jpg',
+    caption: 'Gold medalist portrait — 2025-26',
+  },
+  {
+    src: '/assets/athletics/cross-country-2025-26-group.jpg',
+    caption: 'Team with medals — 2025-26',
+  },
+  {
+    src: '/assets/athletics/cross-country-2025-26-medal-team.jpg',
+    caption: 'Cross Country medal team — 2025-26',
+  },
+  {
+    src: '/assets/athletics/cross-country-2025-26-start.jpg',
+    caption: 'Inter-collegiate race — 2025-26',
+  },
+  {
+    src: '/assets/athletics/cross-country-2025-26-awards.jpg',
+    caption: 'Awards ceremony — 2025-26',
+  },
+];
+
 const clubs = [
   {
     name: 'GeeksforGeeks MIT ADT Chapter',
@@ -70,17 +101,20 @@ const clubs = [
 
 const Extracurriculars: React.FC = () => {
   const [selectedPhotoIndex, setSelectedPhotoIndex] = useState<number | null>(null);
+  const [activeCrossCountryYear, setActiveCrossCountryYear] = useState<'2025-26' | '2026-27'>('2026-27');
+  const activeCrossCountryPhotos =
+    activeCrossCountryYear === '2025-26' ? crossCountry2025Photos : crossCountryPhotos;
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (selectedPhotoIndex === null) return;
       if (event.key === 'Escape') setSelectedPhotoIndex(null);
       if (event.key === 'ArrowRight') {
-        setSelectedPhotoIndex((selectedPhotoIndex + 1) % crossCountryPhotos.length);
+        setSelectedPhotoIndex((selectedPhotoIndex + 1) % activeCrossCountryPhotos.length);
       }
       if (event.key === 'ArrowLeft') {
         setSelectedPhotoIndex(
-          (selectedPhotoIndex - 1 + crossCountryPhotos.length) % crossCountryPhotos.length
+          (selectedPhotoIndex - 1 + activeCrossCountryPhotos.length) % activeCrossCountryPhotos.length
         );
       }
     };
@@ -94,7 +128,7 @@ const Extracurriculars: React.FC = () => {
       document.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = '';
     };
-  }, [selectedPhotoIndex]);
+  }, [selectedPhotoIndex, activeCrossCountryPhotos.length]);
 
   return (
     <section id="extracurriculars" className="section-padding border-b border-[#BA2F2F] dark:border-neutral-800">
@@ -149,17 +183,33 @@ const Extracurriculars: React.FC = () => {
               </div>
 
               <div className="mt-5 pt-5 border-t border-[#BA2F2F]/20 dark:border-neutral-800">
-                <div className="flex items-center justify-between mb-3">
+                <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
                   <h5 className="text-[10px] uppercase tracking-[0.18em] font-bold text-[#040101] dark:text-white flex items-center gap-2">
                     <Images size={13} className="text-[#BA2F2F]" />
-                    2026-27 Photos
+                    Cross Country Photos
                   </h5>
-                  <span className="text-[9px] uppercase tracking-[0.12em] text-[#BA2F2F] dark:text-neutral-500">
-                    3 Photos
-                  </span>
+                  <div className="flex gap-1.5">
+                    {(['2025-26', '2026-27'] as const).map((year) => (
+                      <button
+                        key={year}
+                        type="button"
+                        onClick={() => {
+                          setActiveCrossCountryYear(year);
+                          setSelectedPhotoIndex(null);
+                        }}
+                        className={`px-2.5 py-1.5 text-[9px] uppercase tracking-[0.12em] font-bold border transition-colors ${
+                          activeCrossCountryYear === year
+                            ? 'bg-[#BA2F2F] text-white border-[#BA2F2F]'
+                            : 'text-[#BA2F2F] dark:text-neutral-300 border-[#BA2F2F]/40 dark:border-neutral-700 hover:bg-[#BA2F2F]/10'
+                        }`}
+                      >
+                        {year}
+                      </button>
+                    ))}
+                  </div>
                 </div>
                 <div className="grid grid-cols-3 gap-2">
-                  {crossCountryPhotos.map((photo, photoIndex) => (
+                  {activeCrossCountryPhotos.map((photo, photoIndex) => (
                     <button
                       key={photo.src}
                       type="button"
@@ -260,10 +310,10 @@ const Extracurriculars: React.FC = () => {
             <div className="flex items-center justify-between gap-4 p-4 border-b border-[#BA2F2F]/25 dark:border-neutral-800">
               <div className="min-w-0">
                 <span className="block text-[9px] uppercase tracking-[0.18em] text-[#BA2F2F] dark:text-neutral-500 mb-1">
-                  PHOTO {selectedPhotoIndex + 1} / {crossCountryPhotos.length}
+                  {activeCrossCountryYear} — PHOTO {selectedPhotoIndex + 1} / {activeCrossCountryPhotos.length}
                 </span>
                 <h3 className="truncate text-sm sm:text-base font-heading font-semibold text-[#040101] dark:text-white">
-                  {crossCountryPhotos[selectedPhotoIndex].caption}
+                  {activeCrossCountryPhotos[selectedPhotoIndex].caption}
                 </h3>
               </div>
               <button
@@ -278,18 +328,18 @@ const Extracurriculars: React.FC = () => {
 
             <div className="relative bg-black flex items-center justify-center min-h-[300px] max-h-[78vh]">
               <img
-                src={crossCountryPhotos[selectedPhotoIndex].src}
-                alt={crossCountryPhotos[selectedPhotoIndex].caption}
+                src={activeCrossCountryPhotos[selectedPhotoIndex].src}
+                alt={activeCrossCountryPhotos[selectedPhotoIndex].caption}
                 className="w-full max-h-[78vh] object-contain"
               />
-              {crossCountryPhotos.length > 1 && (
+              {activeCrossCountryPhotos.length > 1 && (
                 <>
                   <button
                     type="button"
                     onClick={() =>
                       setSelectedPhotoIndex(
-                        (selectedPhotoIndex - 1 + crossCountryPhotos.length) %
-                          crossCountryPhotos.length
+                        (selectedPhotoIndex - 1 + activeCrossCountryPhotos.length) %
+                          activeCrossCountryPhotos.length
                       )
                     }
                     className="absolute left-3 w-9 h-9 border border-white/50 bg-black/50 text-white flex items-center justify-center hover:bg-[#BA2F2F] transition-colors"
@@ -301,7 +351,7 @@ const Extracurriculars: React.FC = () => {
                     type="button"
                     onClick={() =>
                       setSelectedPhotoIndex(
-                        (selectedPhotoIndex + 1) % crossCountryPhotos.length
+                        (selectedPhotoIndex + 1) % activeCrossCountryPhotos.length
                       )
                     }
                     className="absolute right-3 w-9 h-9 border border-white/50 bg-black/50 text-white flex items-center justify-center hover:bg-[#BA2F2F] transition-colors"
