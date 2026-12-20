@@ -622,6 +622,7 @@ const projects: ProjectItem[] = [
     role: 'Full-Stack & ML Developer',
     timeline: '2026',
     featured: true,
+    heroImage: '/assets/projects/vakya/vakya-order-market-desk.png',
     techStack: [
       'React 19', 'TypeScript', 'Vite 6', 'Tailwind CSS',
       'Web Speech API', 'Google Gemini (gemini-2.5-flash)',
@@ -727,6 +728,38 @@ const projects: ProjectItem[] = [
       {
         layer: 'Deployment',
         technologies: ['Netlify (Frontend + /api/* proxy)', 'Render (Dockerized Node.js + Python 3)'],
+      },
+    ],
+    screenshots: [
+      {
+        src: '/assets/projects/vakya/vakya-order-market-desk-detail.png',
+        caption: 'Voice-first FPO order and market desk with live mandi rates, hands-free ordering, and buyer details',
+        tag: 'Order Desk',
+      },
+      {
+        src: '/assets/projects/vakya/vakya-order-market-desk.png',
+        caption: 'Vakya order desk showing its multilingual voice controls, live prices, and active cart',
+        tag: 'Voice Ordering',
+      },
+      {
+        src: '/assets/projects/vakya/vakya-mandi-prices.png',
+        caption: 'Mandi price intelligence with APMC comparisons and a net realization estimator',
+        tag: 'Mandi Prices',
+      },
+      {
+        src: '/assets/projects/vakya/vakya-produce-lots.png',
+        caption: 'Aggregated produce lot inventory with stock levels and demand forecasting',
+        tag: 'Produce Lots',
+      },
+      {
+        src: '/assets/projects/vakya/vakya-buyer-orders.png',
+        caption: 'Buyer order ledger with payment methods, receipts, and payment status',
+        tag: 'Buyer Orders',
+      },
+      {
+        src: '/assets/projects/vakya/vakya-buyer-dues.png',
+        caption: 'Buyer dues ledger with outstanding balances and payment tracking',
+        tag: 'Buyer Dues',
       },
     ],
     githubUrl: 'https://github.com/SarthC/vakya',
