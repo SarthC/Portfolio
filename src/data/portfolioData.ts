@@ -814,6 +814,18 @@ export const hackathons: HackathonEvent[] = [
 
 export const certifications: CertificateItem[] = [
   {
+    id: 'aws-academy-cloud-foundations',
+    title: 'AWS Academy Graduate - Cloud Foundations - Training Badge',
+    issuer: 'AWS Academy',
+    category: 'Cloud Computing',
+    skills: ['AWS', 'Cloud Foundations', 'Cloud Computing'],
+    imageUrl: '/assets/certificates/aws-academy-cloud-foundations.jpg',
+    pdfUrl: '/assets/certificates/aws-academy-cloud-foundations.pdf',
+    issueDate: 'Nov 18, 2026',
+    credentialId: 'ROqyBlpd',
+    verifyUrl: 'https://www.credly.com/go/ROqyBlpd',
+  },
+  {
     id: 'ibm-ml-python',
     title: 'Machine Learning with Python: Build Real-World ML Models',
     issuer: 'IBM',

@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { Eye, FileText, ExternalLink } from 'lucide-react';
+import { Eye, FileText, ExternalLink, Download } from 'lucide-react';
 import { certifications, type CertificateItem } from '../data/portfolioData';
 import ImageModal from './ui/ImageModal';
 
@@ -159,17 +159,30 @@ const Certifications: React.FC = () => {
               )}
             </div>
 
-            {selectedCert.verifyUrl && (
-              <a
-                href={selectedCert.verifyUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#BA2F2F] text-white text-xs font-bold uppercase tracking-[0.14em] hover:bg-black transition-colors"
-              >
-                <span>Verify Credential</span>
-                <ExternalLink size={12} />
-              </a>
-            )}
+            <div className="flex flex-wrap justify-center gap-2">
+              {selectedCert.verifyUrl && (
+                <a
+                  href={selectedCert.verifyUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#BA2F2F] text-white text-xs font-bold uppercase tracking-[0.14em] hover:bg-black transition-colors"
+                >
+                  <span>Verify Credential</span>
+                  <ExternalLink size={12} />
+                </a>
+              )}
+              {selectedCert.pdfUrl && (
+                <a
+                  href={selectedCert.pdfUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 border border-[#BA2F2F] text-[#BA2F2F] dark:border-neutral-600 dark:text-white text-xs font-bold uppercase tracking-[0.14em] hover:bg-[#BA2F2F] hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors"
+                >
+                  <span>Open PDF</span>
+                  <Download size={12} />
+                </a>
+              )}
+            </div>
           </div>
         )}
       </ImageModal>
