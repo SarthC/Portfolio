@@ -1,10 +1,7 @@
-import React, { useEffect, useState } from 'react';
+﻿import React, { useEffect, useState } from 'react';
 import {
   Trophy,
   Medal,
-  Dumbbell,
-  Target,
-  Footprints,
   ChevronLeft,
   ChevronRight,
   Images,
@@ -16,12 +13,6 @@ const medals = [
   { year: '2024-25', place: 'Gold Medalist', rank: '1ST PLACE' },
   { year: '2025-26', place: 'Gold Medalist', rank: '1ST PLACE' },
   { year: '2026-27', place: 'Silver Medalist', rank: '2ND PLACE' },
-];
-
-const trainingSports = [
-  { name: 'Long-distance Running & Endurance', icon: Footprints },
-  { name: 'Football (Tactical & Competitive)', icon: Target },
-  { name: 'Boxing & Conditioning', icon: Dumbbell },
 ];
 
 const crossCountryPhotos = [
@@ -252,23 +243,6 @@ const Extracurriculars: React.FC = () => {
               </div>
             </div>
 
-            {/* Active Training */}
-            <div className="border border-[#BA2F2F] dark:border-neutral-800 bg-[#FEFDFD] dark:bg-black p-6">
-              <h4 className="text-xs uppercase tracking-[0.2em] font-semibold text-[#040101] dark:text-white mb-4">
-                Disciplines &amp; Daily Conditioning
-              </h4>
-              <div className="space-y-3">
-                {trainingSports.map((sport) => (
-                  <div
-                    key={sport.name}
-                    className="flex items-center gap-3 p-3 border border-[#BA2F2F]/20 dark:border-neutral-900 text-sm font-medium text-[#040101] dark:text-neutral-200"
-                  >
-                    <sport.icon size={16} className="text-[#BA2F2F] dark:text-white flex-shrink-0" />
-                    <span>{sport.name}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
           </div>
 
           {/* Club Leadership */}
