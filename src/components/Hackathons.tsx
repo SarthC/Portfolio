@@ -22,7 +22,22 @@ const STACK_TRANSFORMS = [
   'rotate-0 group-hover:scale-[1.03]',
 ];
 
+const firstFourHackathons = hackathons.slice(0, 4);
+const firstFourHackathonIds = new Set(firstFourHackathons.map((hack) => hack.id));
+const aiBoomiHackathon = hackathons.find((hack) => hack.id === 'aiboomi-2026');
+const orderedHackathons = [
+  ...firstFourHackathons,
+  ...(aiBoomiHackathon && !firstFourHackathonIds.has(aiBoomiHackathon.id)
+    ? [aiBoomiHackathon]
+    : []),
+  ...hackathons.filter(
+    (hack) =>
+      !firstFourHackathonIds.has(hack.id) && hack.id !== aiBoomiHackathon?.id
+  ),
+];
+
 const Hackathons: React.FC = () => {
+  const [showAllHackathons, setShowAllHackathons] = useState(false);
   const [selectedSlot, setSelectedSlot] = useState<{
     hackathonName: string;
     caption: string;
@@ -34,6 +49,10 @@ const Hackathons: React.FC = () => {
 
   const galleryPhotos =
     galleryEvent?.mediaSlots.filter((slot) => Boolean(slot.imageUrl)) || [];
+  const visibleHackathons = showAllHackathons
+    ? orderedHackathons
+    : orderedHackathons.slice(0, 5);
+  const remainingHackathonCount = orderedHackathons.length - visibleHackathons.length;
 
   const openGallery = (event: HackathonEvent, startZoomedIndex: number | null = null) => {
     setGalleryEvent(event);
@@ -100,7 +119,7 @@ const Hackathons: React.FC = () => {
 
         {/* Hackathon Cards Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {hackathons.map((hack, idx) => {
+          {visibleHackathons.map((hack, idx) => {
             const realPhotos = hack.mediaSlots.filter((slot) => Boolean(slot.imageUrl));
             const stackPreview = realPhotos.slice(0, 4).reverse();
             const previewPhoto = realPhotos[0];
@@ -287,6 +306,18 @@ const Hackathons: React.FC = () => {
             );
           })}
         </div>
+        {remainingHackathonCount > 0 && (
+          <div className="mt-8 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setShowAllHackathons(true)}
+              className="border border-[#BA2F2F] px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#BA2F2F] transition-colors hover:bg-[#BA2F2F] hover:text-white dark:border-neutral-700 dark:text-white dark:hover:border-[#BA2F2F]"
+              aria-expanded={showAllHackathons}
+            >
+              +{remainingHackathonCount} more hackathons
+            </button>
+          </div>
+        )}
       </div>
 
       <ImageModal
