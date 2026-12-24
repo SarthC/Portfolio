@@ -80,12 +80,12 @@ const Navbar: React.FC = () => {
               aria-label="Sarthak Choudhari"
             >
               <img
-                src="/assets/logo-light.jpg"
+                src="/assets/logo-light.png"
                 alt="Logo"
                 className="block dark:hidden h-8 sm:h-10 w-auto object-contain flex-shrink-0"
               />
               <img
-                src="/assets/logo.jpg"
+                src="/assets/logo-dark.png"
                 alt="Logo"
                 className="hidden dark:block h-8 sm:h-10 w-auto object-contain flex-shrink-0"
               />
