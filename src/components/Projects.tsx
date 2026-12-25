@@ -969,6 +969,17 @@ const projects: ProjectItem[] = [
   },
 ];
 
+const featuredProjectOrder = ['vakya', 'pofix', 'neverout', 'groundzero', 'netsage'];
+const orderedProjects = [
+  ...projects
+    .filter((project) => featuredProjectOrder.includes(project.id))
+    .sort(
+      (first, second) =>
+        featuredProjectOrder.indexOf(first.id) - featuredProjectOrder.indexOf(second.id)
+    ),
+  ...projects.filter((project) => !featuredProjectOrder.includes(project.id)),
+];
+
 // ---------------------------------------------------------------------------
 // Filter tabs
 // ---------------------------------------------------------------------------
@@ -990,12 +1001,17 @@ const filterTabs = [
 
 const Projects: React.FC = () => {
   const [activeFilter, setActiveFilter] = useState<string>('All');
+  const [showAllProjects, setShowAllProjects] = useState(false);
   const [selectedCaseStudy, setSelectedCaseStudy] = useState<ProjectItem | null>(null);
 
   const filteredProjects =
     activeFilter === 'All'
-      ? projects
-      : projects.filter((p) => p.category === activeFilter);
+      ? orderedProjects
+      : orderedProjects.filter((project) => project.category === activeFilter);
+  const visibleProjects = showAllProjects
+    ? filteredProjects
+    : filteredProjects.slice(0, 5);
+  const remainingProjectCount = filteredProjects.length - visibleProjects.length;
 
   return (
     <section id="projects" className="section-padding border-b border-[#BA2F2F] dark:border-neutral-800">
@@ -1014,7 +1030,10 @@ const Projects: React.FC = () => {
           {filterTabs.map((tab) => (
             <button
               key={tab}
-              onClick={() => setActiveFilter(tab)}
+              onClick={() => {
+                setActiveFilter(tab);
+                setShowAllProjects(false);
+              }}
               className={`px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] rounded-full transition-all ${activeFilter === tab
                 ? 'bg-[#BA2F2F] text-[#FEFDFD] dark:bg-white dark:text-black border border-[#BA2F2F] dark:border-white'
                 : 'bg-transparent text-[#040101]/80 dark:text-neutral-400 border border-[#BA2F2F]/35 dark:border-neutral-800 hover:border-[#BA2F2F] hover:text-[#BA2F2F] dark:hover:border-neutral-400'
@@ -1027,7 +1046,7 @@ const Projects: React.FC = () => {
 
         {/* Projects Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredProjects.map((project, idx) =>
+          {visibleProjects.map((project, idx) =>
             project.isPlaceholder ? (
               <PlaceholderCard key={project.id} project={project} index={idx} />
             ) : (
@@ -1040,6 +1059,18 @@ const Projects: React.FC = () => {
             )
           )}
         </div>
+        {remainingProjectCount > 0 && (
+          <div className="mt-8 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setShowAllProjects(true)}
+              className="border border-[#BA2F2F] px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#BA2F2F] transition-colors hover:bg-[#BA2F2F] hover:text-white dark:border-neutral-700 dark:text-white dark:hover:border-[#BA2F2F]"
+              aria-expanded={showAllProjects}
+            >
+              +{remainingProjectCount} more projects
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Case Study Modal */}
