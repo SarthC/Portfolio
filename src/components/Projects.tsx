@@ -1058,19 +1058,19 @@ const Projects: React.FC = () => {
               />
             )
           )}
+          {remainingProjectCount > 0 && (
+            <div className="flex min-h-[160px] items-center justify-center border border-[#BA2F2F]/40 bg-[#BA2F2F]/[0.04] p-4 dark:bg-[#BA2F2F]/[0.08]">
+              <button
+                type="button"
+                onClick={() => setShowAllProjects(true)}
+                className="border border-[#BA2F2F] bg-[#BA2F2F] px-6 py-4 text-sm font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-transparent hover:text-[#BA2F2F] dark:hover:border-white dark:hover:bg-white dark:hover:text-black sm:text-base"
+                aria-expanded={showAllProjects}
+              >
+                Want to see more projects? Click here.
+              </button>
+            </div>
+          )}
         </div>
-        {remainingProjectCount > 0 && (
-          <div className="mt-8 flex justify-center">
-            <button
-              type="button"
-              onClick={() => setShowAllProjects(true)}
-              className="border border-[#BA2F2F] px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#BA2F2F] transition-colors hover:bg-[#BA2F2F] hover:text-white dark:border-neutral-700 dark:text-white dark:hover:border-[#BA2F2F]"
-              aria-expanded={showAllProjects}
-            >
-              +{remainingProjectCount} more projects
-            </button>
-          </div>
-        )}
       </div>
 
       {/* Case Study Modal */}
